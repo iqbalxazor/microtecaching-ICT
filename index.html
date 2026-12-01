@@ -1,0 +1,4110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chapter 1: Celebrating Independence Day — Interactive Speaking Media (Grade 8)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE STYLES (100% OFFLINE, PROJECTOR-OPTIMIZED)
+       Theme: Indonesian Independence Day (Merah Putih + Trophy Gold + Warm Cream)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #FFFDF9;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F8FAFC;
+      --red-primary: #D32F2F;
+      --red-dark: #B71C1C;
+      --red-soft: #FEF2F2;
+      --red-border: #FECACA;
+      --gold-primary: #F59E0B;
+      --gold-dark: #B45309;
+      --gold-soft: #FFFBEB;
+      --gold-border: #FDE68A;
+      --green-primary: #16A34A;
+      --green-dark: #15803D;
+      --green-soft: #F0FDF4;
+      --green-border: #BBF7D0;
+      --blue-primary: #2563EB;
+      --blue-soft: #EFF6FF;
+      --text-main: #1E293B;
+      --text-muted: #475569;
+      --text-light: #64748B;
+      --border-color: #E2E8F0;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.09);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --font-sans: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle festive background dot pattern */
+    body {
+      background-image: radial-gradient(rgba(211, 47, 47, 0.055) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--gold-primary);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       TOP NAVIGATION & PERSISTENT TEACHER CONTROL BAR
+       ========================================================================== */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--red-border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .flag-badge {
+      width: 38px;
+      height: 26px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.16);
+      border: 1px solid #E2E8F0;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--red-dark);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    /* 5 Stage Stepper */
+    .stage-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stage-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      white-space: nowrap;
+    }
+
+    .stage-pill:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+      background: var(--red-soft);
+    }
+
+    .stage-pill.active {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: #FFFFFF;
+      border-color: var(--red-dark);
+      box-shadow: 0 4px 12px rgba(211, 47, 47, 0.28);
+    }
+
+    .stage-pill .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      background: rgba(15, 23, 42, 0.08);
+    }
+
+    .stage-pill.active .num {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* Teacher Control Bar */
+    .teacher-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .speed-toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-pill);
+      padding: 2px;
+    }
+
+    .speed-btn {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .speed-btn.active {
+      background: var(--text-main);
+      color: #FFFFFF;
+    }
+
+    .sfx-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold-border);
+      border-radius: var(--radius-pill);
+      padding: 3px 6px;
+      position: relative;
+    }
+
+    .sfx-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: transparent;
+    }
+
+    .sfx-btn:hover {
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .sfx-btn.timer-running {
+      background: var(--red-primary);
+      color: #FFFFFF;
+      animation: pulse-soft 1.4s infinite;
+    }
+
+    .guide-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 800;
+      background: var(--text-main);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-btn:hover {
+      background: #0F172A;
+      transform: translateY(-1px);
+    }
+
+    /* Timer Popover */
+    .timer-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 260px;
+      background: var(--bg-surface);
+      border: 2px solid var(--gold-primary);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      padding: 16px;
+      z-index: 60;
+      display: none;
+    }
+
+    .timer-popover.open {
+      display: block;
+      animation: fadeSlideDown 0.18s ease;
+    }
+
+    .timer-display {
+      font-size: 2.4rem;
+      font-weight: 900;
+      text-align: center;
+      color: var(--red-dark);
+      font-variant-numeric: tabular-nums;
+      background: var(--red-soft);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-bottom: 12px;
+    }
+
+    .timer-presets, .timer-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .timer-actions {
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 0;
+    }
+
+    .btn-mini {
+      padding: 7px 8px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-mini:hover {
+      border-color: var(--gold-primary);
+      background: var(--gold-soft);
+    }
+
+    .btn-mini.primary {
+      background: var(--green-primary);
+      border-color: var(--green-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-mini.danger {
+      background: var(--red-soft);
+      border-color: var(--red-border);
+      color: var(--red-dark);
+    }
+
+    /* ==========================================================================
+       MAIN STAGE CONTAINER
+       ========================================================================== */
+    .main-container {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px 24px 90px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stage-section {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .stage-section.active {
+      display: block;
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stage-title-wrap h1 {
+      font-size: clamp(1.6rem, 2.6vw, 2.35rem);
+      font-weight: 900;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .stage-title-wrap p {
+      font-size: clamp(0.95rem, 1.3vw, 1.12rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    .badge-choral {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+      border: 2px solid var(--gold-primary);
+      color: #92400E;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Reusable Audio Button */
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--blue-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.26);
+    }
+
+    .btn-audio:hover {
+      background: #1D4ED8;
+      transform: translateY(-1px);
+    }
+
+    .btn-audio.speaking {
+      background: var(--gold-primary);
+      color: #1E293B;
+      box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.3);
+      animation: pulse-soft 0.9s infinite;
+    }
+
+    .btn-audio-sm {
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(211, 47, 47, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #1E293B;
+      font-weight: 900;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, #22C55E, #16A34A);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-green:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 2px solid var(--border-color);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+      background: var(--red-soft);
+    }
+
+    /* ==========================================================================
+       STAGE 1: OPENING & WARM-UP
+       ========================================================================== */
+    .hero-banner {
+      position: relative;
+      background: linear-gradient(135deg, #C62828 0%, #D32F2F 55%, #991B1B 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 46px 32px 32px;
+      margin-bottom: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+
+    .bunting-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+    }
+
+    .bunting-flag {
+      transform-origin: top center;
+      animation: sway 3.4s ease-in-out infinite alternate;
+    }
+
+    .bunting-flag:nth-child(even) {
+      animation-delay: -1.7s;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+      padding: 5px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: clamp(1rem, 1.6vw, 1.25rem);
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 500;
+    }
+
+    .warmup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 22px;
+    }
+
+    .prompt-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      transition: border-color 0.2s ease;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--red-border);
+    }
+
+    .prompt-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--red-primary);
+    }
+
+    .prompt-question {
+      font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .scaffolding-reveal {
+      background: var(--green-soft);
+      border: 2.5px dashed var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scaffolding-reveal.visible {
+      display: flex;
+      animation: popIn 0.25s ease;
+    }
+
+    .scaffold-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--green-border);
+    }
+
+    .scaffold-text {
+      font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .scaffold-highlight {
+      background: #FEF3C7;
+      color: #92400E;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .choral-strip {
+      margin-top: 22px;
+      background: var(--gold-soft);
+      border: 2px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: #92400E;
+    }
+
+    /* ==========================================================================
+       STAGE 2: VOCABULARY & PAST TENSE DRILL
+       ========================================================================== */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 960px) {
+      .vocab-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      .vocab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .vocab-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .vocab-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--red-primary);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vocab-svg-box {
+      width: 100%;
+      height: 145px;
+      background: linear-gradient(180deg, #FFF7ED 0%, #FEF2F2 100%);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      overflow: hidden;
+    }
+
+    .vocab-svg-box svg {
+      width: 100%;
+      height: 100%;
+      max-height: 132px;
+    }
+
+    .vocab-en {
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .vocab-id {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--red-primary);
+      background: var(--red-soft);
+      padding: 2px 12px;
+      border-radius: var(--radius-pill);
+      transition: opacity 0.2s ease;
+    }
+
+    .hide-indo .vocab-id {
+      opacity: 0;
+      visibility: hidden;
+      height: 0;
+      padding: 0;
+      margin: -4px 0;
+    }
+
+    .verb-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .verb-pill {
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1.5px solid var(--gold-border);
+    }
+
+    .vocab-card-footer {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border-color);
+    }
+
+    .spotlight-hint {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+
+    /* ==========================================================================
+       STAGE 3: MYSTERY BOX GAME
+       ========================================================================== */
+    .mystery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .mystery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 540px) {
+      .mystery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mystery-box {
+      position: relative;
+      background: linear-gradient(145deg, #E53935 0%, #B71C1C 100%);
+      border: 4px solid #FBBF24;
+      border-radius: var(--radius-lg);
+      padding: 28px 20px;
+      min-height: 205px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: #FFFFFF;
+      box-shadow: 0 10px 0 #8E1515, var(--shadow-md);
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    /* Festive gift ribbon cross */
+    .mystery-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 44%, rgba(251, 191, 36, 0.32) 44%, rgba(251, 191, 36, 0.32) 56%, transparent 56%),
+        linear-gradient(0deg, transparent 42%, rgba(251, 191, 36, 0.32) 42%, rgba(251, 191, 36, 0.32) 58%, transparent 58%);
+      pointer-events: none;
+    }
+
+    .mystery-box:hover {
+      animation: boxShake 0.45s ease;
+      transform: translateY(-4px);
+    }
+
+    .mystery-box.completed {
+      background: linear-gradient(145deg, #22C55E 0%, #15803D 100%);
+      border-color: #BBF7D0;
+      box-shadow: 0 10px 0 #14532D, var(--shadow-md);
+    }
+
+    .mystery-num {
+      position: relative;
+      z-index: 2;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: #FEF3C7;
+      color: #B71C1C;
+      border: 4px solid #F59E0B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .mystery-box.completed .mystery-num {
+      background: #FFFFFF;
+      color: #15803D;
+      border-color: #86EFAC;
+    }
+
+    .mystery-label {
+      position: relative;
+      z-index: 2;
+      font-size: 1.12rem;
+      font-weight: 800;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+
+    .done-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 3;
+      background: #FFFFFF;
+      color: var(--green-dark);
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Full-Stage Active Mystery Challenge */
+    .challenge-panel {
+      display: none;
+      background: var(--bg-surface);
+      border: 3px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+      animation: popIn 0.25s ease;
+    }
+
+    .challenge-panel.active {
+      display: block;
+    }
+
+    .challenge-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 22px;
+    }
+
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .challenge-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .challenge-art {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF2F2 100%);
+      border: 2.5px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .challenge-art svg {
+      width: 100%;
+      height: 210px;
+    }
+
+    .character-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--red-primary);
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+    }
+
+    .sentence-box {
+      background: var(--bg-subtle);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      font-size: clamp(1.45rem, 2.3vw, 2.05rem);
+      font-weight: 800;
+      line-height: 1.75;
+      color: var(--text-main);
+      margin-bottom: 22px;
+    }
+
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 130px;
+      padding: 2px 14px;
+      margin: 0 4px;
+      border-radius: 12px;
+      border: 3px dashed var(--red-primary);
+      background: var(--red-soft);
+      color: var(--red-primary);
+      font-weight: 900;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.2s ease;
+    }
+
+    .blank-slot.active-slot {
+      border-style: solid;
+      border-color: var(--gold-primary);
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
+    }
+
+    .blank-slot.filled {
+      border-style: solid;
+      border-color: var(--green-primary);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      box-shadow: none;
+    }
+
+    .word-bank-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-light);
+      margin-bottom: 10px;
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .word-chip {
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      border: 2.5px solid var(--text-main);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 4px 0 #CBD5E1;
+    }
+
+    .word-chip:hover:not(:disabled) {
+      background: var(--gold-soft);
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .word-chip.used {
+      opacity: 0.35;
+      text-decoration: line-through;
+      cursor: default;
+      box-shadow: none;
+    }
+
+    .word-chip.wrong-shake {
+      background: var(--red-soft);
+      border-color: var(--red-primary);
+      color: var(--red-dark);
+      animation: wrongWiggle 0.38s ease;
+    }
+
+    .challenge-complete-bar {
+      display: none;
+      background: var(--green-soft);
+      border: 2.5px solid var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .challenge-complete-bar.visible {
+      display: flex;
+      animation: popIn 0.25s ease;
+    }
+
+    /* ==========================================================================
+       STAGE 4: SPIN THE WHEEL Q&A
+       ========================================================================== */
+    .wheel-layout {
+      display: grid;
+      grid-template-columns: minmax(320px, 460px) 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .wheel-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wheel-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .wheel-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #wheelCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 44px;
+      z-index: 10;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.28));
+      pointer-events: none;
+    }
+
+    .wheel-controls {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .wheel-sub-controls {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1.5px dashed var(--border-color);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--red-primary);
+      cursor: pointer;
+    }
+
+    .qa-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .picked-student-banner {
+      background: linear-gradient(135deg, var(--red-primary), var(--red-dark));
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .picked-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+    }
+
+    .picked-name {
+      font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .qa-question-box {
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+    }
+
+    .qa-question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qa-question-text {
+      font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .answer-helper-box {
+      background: var(--green-soft);
+      border: 3.5px solid var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .answer-helper-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .helper-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--green-primary);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .helper-frame-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .helper-frame {
+      background: #FFFFFF;
+      border: 2px solid var(--green-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      font-size: clamp(1.2rem, 1.8vw, 1.55rem);
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .helper-blank {
+      color: var(--red-primary);
+      border-bottom: 3px dashed var(--red-primary);
+      padding: 0 6px;
+    }
+
+    /* ==========================================================================
+       STAGE 5: CLOSING & REFLECTION
+       ========================================================================== */
+    .recap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+
+    @media (max-width: 820px) {
+      .recap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .recap-card {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .recap-card:hover {
+      border-color: var(--green-primary);
+      transform: translateY(-2px);
+    }
+
+    .recap-card.checked {
+      background: var(--green-soft);
+      border-color: var(--green-primary);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.16);
+    }
+
+    .recap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recap-check {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2.5px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 900;
+      background: #FFFFFF;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    .recap-card.checked .recap-check {
+      background: var(--green-primary);
+      border-color: var(--green-dark);
+      color: #FFFFFF;
+    }
+
+    .recap-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .recap-desc {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .mood-section {
+      background: var(--bg-surface);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .mood-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mood-card {
+      background: var(--bg-subtle);
+      border: 2.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .mood-card:hover {
+      border-color: var(--gold-primary);
+      background: var(--gold-soft);
+      transform: translateY(-3px);
+    }
+
+    .mood-emoji {
+      font-size: 3.4rem;
+      line-height: 1;
+    }
+
+    .mood-label {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .mood-count-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .mood-count {
+      min-width: 58px;
+      padding: 4px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--red-primary);
+      color: #FFFFFF;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+
+    .mood-minus {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #E2E8F0;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .mood-minus:hover {
+      background: #CBD5E1;
+    }
+
+    .finale-banner {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FEF2F2 100%);
+      border: 3px solid var(--gold-primary);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 2px solid var(--border-color);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bottom-cue {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       MODALS & TEACHER GUIDE SLIDE-OVER DRAWER
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--gold-primary);
+      box-shadow: var(--shadow-lg);
+      width: 100%;
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close:hover {
+      background: var(--red-soft);
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+    }
+
+    .spotlight-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .spotlight-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spotlight-art {
+      background: linear-gradient(180deg, #FFF7ED 0%, #FEF2F2 100%);
+      border: 2px solid var(--red-border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .spotlight-art svg {
+      width: 100%;
+      height: 220px;
+    }
+
+    .verb-transform-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .verb-pair {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 1.28rem;
+      font-weight: 800;
+    }
+
+    .v-present {
+      color: var(--text-muted);
+    }
+
+    .v-arrow {
+      color: var(--gold-primary);
+      font-weight: 900;
+    }
+
+    .v-past {
+      color: var(--red-primary);
+      background: var(--red-soft);
+      padding: 2px 10px;
+      border-radius: 8px;
+    }
+
+    .v-indo {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    .example-sentence-card {
+      background: var(--green-soft);
+      border: 2.5px solid var(--green-primary);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+
+    .example-sentence-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    /* Slide-over Teacher Guide Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      z-index: 90;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(490px, 94vw);
+      background: var(--bg-surface);
+      z-index: 95;
+      box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer-panel.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px;
+      background: var(--bg-subtle);
+      border-bottom: 1.5px solid var(--border-color);
+      overflow-x: auto;
+    }
+
+    .drawer-tab {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 800;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border-color);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .drawer-tab.active {
+      background: var(--red-primary);
+      border-color: var(--red-dark);
+      color: #FFFFFF;
+    }
+
+    .drawer-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-block {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .guide-block h4 {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--red-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .teacher-talk-quote {
+      background: #FFFFFF;
+      border-left: 4px solid var(--blue-primary);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .guide-list {
+      padding-left: 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    /* Student Name Textarea Modal */
+    .names-textarea {
+      width: 100%;
+      min-height: 220px;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+      resize: vertical;
+      margin: 12px 0;
+    }
+
+    .names-textarea:focus {
+      outline: none;
+      border-color: var(--red-primary);
+    }
+
+    /* Confetti Canvas & Toast */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 120;
+    }
+
+    .toast-box {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 130;
+    }
+
+    .toast-box.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes sway {
+      from { transform: rotate(-4deg); }
+      to { transform: rotate(4deg); }
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    @keyframes boxShake {
+      0%, 100% { transform: translateY(-4px) rotate(0deg); }
+      25% { transform: translateY(-4px) rotate(-3deg); }
+      75% { transform: translateY(-4px) rotate(3deg); }
+    }
+
+    @keyframes wrongWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    @media (max-width: 720px) {
+      .top-bar { padding: 10px 12px; }
+      .main-container { padding: 14px 14px 90px; }
+      .bottom-cue { display: none; }
+    }
+  </style>
+
+  <meta name="theme-color" content="#D32F2F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Merdeka Speak" />
+  <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" sizes="192x192" href="data:image/png;base64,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" />
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,{"name": "Celebrating Independence Day", "short_name": "Merdeka Speak", "description": "English for Nusantara Grade 8 - Interactive Speaking Media (Offline Ready)", "start_url": "./", "display": "standalone", "orientation": "any", "background_color": "%23FFFDF9", "theme_color": "%23D32F2F", "icons": [{"src": "data:image/png;base64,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", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"}, {"src": "data:image/png;base64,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", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}" />
+
+</head>
+<body>
+
+  <!-- Full-screen Confetti Overlay -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Toast Notification (Never uses alert()) -->
+  <div id="toastBox" class="toast-box" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       TOP NAVIGATION & PERSISTENT TEACHER CONTROL BAR
+       ======================================================================== -->
+  <header class="top-bar">
+    <div class="brand-group">
+      <!-- Indonesian Flag Inline SVG -->
+      <svg class="flag-badge" viewBox="0 0 38 26" aria-label="Bendera Merah Putih">
+        <rect width="38" height="13" fill="#D32F2F"/>
+        <rect y="13" width="38" height="13" fill="#FFFFFF"/>
+      </svg>
+      <div>
+        <div class="brand-title">English for Nusantara VIII</div>
+        <div class="brand-sub">Ch. 1 • Celebrating Independence Day</div>
+      </div>
+    </div>
+
+    <!-- 5 Numbered Lesson Flow Stages -->
+    <nav class="stage-nav" aria-label="Lesson Flow Stages">
+      <button class="stage-pill active" data-stage="1"><span class="num">1</span> Warm-Up <small>(3m)</small></button>
+      <button class="stage-pill" data-stage="2"><span class="num">2</span> Vocab Drill <small>(4m)</small></button>
+      <button class="stage-pill" data-stage="3"><span class="num">3</span> Mystery Box <small>(6m)</small></button>
+      <button class="stage-pill" data-stage="4"><span class="num">4</span> Spin Wheel <small>(5m)</small></button>
+      <button class="stage-pill" data-stage="5"><span class="num">5</span> Closing <small>(2m)</small></button>
+    </nav>
+
+    <!-- Persistent Teacher Controls -->
+    <div class="teacher-controls">
+      <!-- Audio Speed Toggle -->
+      <div class="speed-toggle" title="Atur Kecepatan Audio Bahasa Inggris">
+        <button class="speed-btn active" id="speedNormalBtn" data-rate="0.95">🔊 0.95x</button>
+        <button class="speed-btn" id="speedSlowBtn" data-rate="0.7">🐢 0.7x</button>
+      </div>
+
+      <!-- Quick Synthesized Sound Effects + Timer -->
+      <div class="sfx-group">
+        <button class="sfx-btn" id="btnSfxApplause" title="Suara Tepuk Tangan">👏</button>
+        <button class="sfx-btn" id="btnSfxDing" title="Suara Benar (Ding)">🔔</button>
+        <button class="sfx-btn" id="btnSfxDrumroll" title="Suara Drumroll">🥁</button>
+        <button class="sfx-btn" id="btnTimerToggle" title="Countdown Timer Kelas">⏱️ <span id="timerNavBadge"></span></button>
+
+        <!-- Compact Timer Popover -->
+        <div class="timer-popover" id="timerPopover">
+          <div style="font-weight:800; font-size:0.85rem; color:var(--text-muted); margin-bottom:6px; text-align:center;">
+            ⏱️ Classroom Countdown Timer
+          </div>
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <div class="timer-presets">
+            <button class="btn-mini" data-sec="30">30s</button>
+            <button class="btn-mini" data-sec="60">1 min</button>
+            <button class="btn-mini" data-sec="120">2 min</button>
+          </div>
+          <div class="timer-actions">
+            <button class="btn-mini primary" id="timerStartPause">▶ Start</button>
+            <button class="btn-mini danger" id="timerReset">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teacher Talk Guide Button -->
+      <button class="guide-btn" id="openGuideBtn">📖 Panduan Guru</button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN STAGE WORKSPACE
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- ==================== STAGE 1: OPENING & WARM-UP ==================== -->
+    <section id="stage-1" class="stage-section active" aria-label="Stage 1: Opening and Warm-Up">
+      <div class="hero-banner">
+        <!-- Animated Merah-Putih Bunting Flags SVG -->
+        <svg class="bunting-svg" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,4 Q600,32 1200,4" fill="none" stroke="#FDE68A" stroke-width="3"/>
+          <g class="bunting-flag"><polygon points="40,8 85,12 60,48" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="120,12 165,15 140,52" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="200,15 245,17 220,54" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="280,17 325,19 300,56" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="360,19 405,21 380,57" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="440,21 485,22 460,58" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="520,22 565,22 542,58" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="600,22 645,22 622,58" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="680,22 725,21 702,58" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="760,21 805,19 782,57" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="840,19 885,17 862,56" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="920,17 965,15 942,54" fill="#FBBF24"/></g>
+          <g class="bunting-flag"><polygon points="1000,15 1045,12 1022,52" fill="#FFFFFF"/></g>
+          <g class="bunting-flag"><polygon points="1080,12 1125,8 1102,48" fill="#FBBF24"/></g>
+        </svg>
+
+        <span class="hero-tag">🇮🇩 ENGLISH FOR NUSANTARA • GRADE VIII SMP</span>
+        <h1>Chapter 1: Celebrating Independence Day</h1>
+        <p>Let's talk about fun August 17th games together in English — no fear, just fun! 🎉</p>
+      </div>
+
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h1>Warm-Up Questions</h1>
+          <p>Listen to the audio, then let's answer together as one big class!</p>
+        </div>
+        <div class="badge-choral">🗣️ Choral Speaking Mode — Say it Together!</div>
+      </div>
+
+      <div class="warmup-grid">
+        <!-- Prompt Card 1 -->
+        <div class="prompt-card">
+          <span class="prompt-label">❓ Warm-Up Question 1</span>
+          <div class="prompt-question">"When do we celebrate Indonesian Independence Day?"</div>
+          <div class="prompt-actions">
+            <button class="btn-audio" data-speak="When do we celebrate Indonesian Independence Day?">
+              🔊 Listen &amp; Repeat
+            </button>
+            <button class="btn-outline" data-reveal="warmupReveal1">
+              👀 Show Answer Helper
+            </button>
+          </div>
+          <div class="scaffolding-reveal" id="warmupReveal1">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--green-dark);">✅ SCAFFOLDING ANSWER (SAY TOGETHER!):</div>
+            <div class="scaffold-item">
+              <div class="scaffold-text">
+                "We celebrate it on <span class="scaffold-highlight">August 17th</span>!"
+              </div>
+              <button class="btn-audio btn-audio-sm" data-speak="We celebrate it on August seventeenth!">
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Prompt Card 2 -->
+        <div class="prompt-card">
+          <span class="prompt-label">❓ Warm-Up Question 2</span>
+          <div class="prompt-question">"Did you join any games on August 17th?"</div>
+          <div class="prompt-actions">
+            <button class="btn-audio" data-speak="Did you join any games on August seventeenth?">
+              🔊 Listen &amp; Repeat
+            </button>
+            <button class="btn-outline" data-reveal="warmupReveal2">
+              👀 Show Answer Helpers
+            </button>
+          </div>
+          <div class="scaffolding-reveal" id="warmupReveal2">
+            <div style="font-size:0.84rem; font-weight:800; color:var(--green-dark);">✅ CHOOSE YOUR ANSWER &amp; REPEAT:</div>
+            <div class="scaffold-item">
+              <div class="scaffold-text">
+                "Yes, I did! I <span class="scaffold-highlight">joined</span> ..."
+              </div>
+              <button class="btn-audio btn-audio-sm" data-speak="Yes, I did! I joined the sack race!">
+                🔊 Listen
+              </button>
+            </div>
+            <div class="scaffold-item">
+              <div class="scaffold-text">
+                "No, I didn't. I <span class="scaffold-highlight">watched</span> ..."
+              </div>
+              <button class="btn-audio btn-audio-sm" data-speak="No, I didn't. I watched the games!">
+                🔊 Listen
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="choral-strip">
+        <span>🎯 3-Step Speaking Method: <strong>1. Listen to Model</strong> → <strong>2. Repeat Together (Choral)</strong> → <strong>3. Speak Bravely!</strong></span>
+        <button class="btn-gold" style="padding:8px 16px; font-size:0.9rem;" onclick="AudioEngine.applause()">👏 Warm-Up Applause</button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: VOCAB & PAST TENSE DRILL ==================== -->
+    <section id="stage-2" class="stage-section" aria-label="Stage 2: Vocabulary and Past Tense Drill">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h1>Independence Day Games &amp; Past Verbs</h1>
+          <p>Click any flashcard to zoom in on the projector, hear pronunciation, and drill Simple Past Tense!</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button class="btn-outline" id="toggleIndoBtn">🇮🇩 Hide Bahasa Indonesia</button>
+          <div class="badge-choral">🗣️ Echo Reading: Teacher → Class</div>
+        </div>
+      </div>
+
+      <!-- 6 Interactive Flashcards populated via JS -->
+      <div class="vocab-grid" id="vocabGrid"></div>
+    </section>
+
+    <!-- ==================== STAGE 3: MYSTERY BOX GAME ==================== -->
+    <section id="stage-3" class="stage-section" aria-label="Stage 3: Mystery Box Game">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h1>🎁 Open the Mystery Box!</h1>
+          <p>Pick a box! Shout the right English words from the Word Bank to complete the story together!</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <span class="badge-choral" id="mysteryProgressBadge">🏆 Completed: 0 / 6</span>
+          <button class="btn-outline" id="resetMysteryBtn">🔄 Reset All Boxes</button>
+        </div>
+      </div>
+
+      <!-- 6 Mystery Boxes Grid -->
+      <div class="mystery-grid" id="mysteryGrid"></div>
+
+      <!-- Full-Stage Active Box Challenge -->
+      <div class="challenge-panel" id="mysteryChallengePanel">
+        <div class="challenge-top">
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <button class="btn-outline" id="backToBoxesBtn">← All Boxes</button>
+            <h2 id="challengeHeading" style="font-size:1.45rem; font-weight:900; color:var(--red-dark);">Box #1</h2>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-outline" id="hintBoxBtn">💡 Hint</button>
+            <button class="btn-outline" id="retryBoxBtn">↺ Clear Blanks</button>
+          </div>
+        </div>
+
+        <div class="challenge-grid">
+          <div class="challenge-art">
+            <div id="challengeSvgWrap"></div>
+            <div class="character-tag" id="challengeCharTag">Galang's Story</div>
+          </div>
+
+          <div>
+            <div style="font-size:0.88rem; font-weight:800; color:var(--text-light); margin-bottom:8px;">
+              📖 COMPLETE THE STORY (CLICK A WORD BELOW):
+            </div>
+            <div class="sentence-box" id="challengeSentenceBox"></div>
+
+            <div class="word-bank-title">🧩 Word Bank (Which word goes into the golden box?)</div>
+            <div class="word-bank" id="challengeWordBank"></div>
+
+            <div class="challenge-complete-bar" id="challengeCompleteBar">
+              <div>
+                <div style="font-weight:900; font-size:1.15rem; color:var(--green-dark);">🎉 Fantastic Story!</div>
+                <div style="font-size:0.9rem; font-weight:600; color:var(--text-muted);">Now listen to the model and read aloud together!</div>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn-audio" id="btnHearCompleteStory">🔊 Hear Model &amp; Choral Repeat</button>
+                <button class="btn-gold" id="btnBoxApplause">👏 Class Applause!</button>
+                <button class="btn-primary" id="btnNextBox">Next Box →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: SPIN THE WHEEL Q&A ==================== -->
+    <section id="stage-4" class="stage-section" aria-label="Stage 4: Spin the Wheel Guided Q&A">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h1>🎡 Spin the Wheel: Guided Speaking Q&amp;A</h1>
+          <p>Low-stress speaking! Use the green Answer Helper on screen — you can speak from your seat!</p>
+        </div>
+        <div class="badge-choral">💚 Support Every Brave Speaker!</div>
+      </div>
+
+      <div class="wheel-layout">
+        <!-- Left Column: Spinning Wheel Canvas -->
+        <div class="wheel-card">
+          <div class="wheel-wrap">
+            <!-- Top Pointer Arrow SVG -->
+            <svg class="wheel-pointer" viewBox="0 0 44 44" aria-hidden="true">
+              <polygon points="22,42 5,8 39,8" fill="#B71C1C" stroke="#FFFFFF" stroke-width="3"/>
+              <circle cx="22" cy="11" r="6" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>
+            <canvas id="wheelCanvas"></canvas>
+          </div>
+
+          <div class="wheel-controls">
+            <button class="btn-primary" id="spinBtn" style="width:100%; font-size:1.2rem; padding:14px;">
+              🎡 SPIN THE WHEEL!
+            </button>
+
+            <div class="wheel-sub-controls">
+              <label class="checkbox-label">
+                <input type="checkbox" id="removePickedCheck" checked />
+                <span>Hapus setelah terpilih</span>
+              </label>
+              <span id="wheelCountBadge">10 Siswa</span>
+            </div>
+
+            <div style="display:flex; gap:8px; width:100%; justify-content:center;">
+              <button class="btn-outline" id="openEditNamesBtn" style="flex:1;">✏️ Edit Nama Siswa</button>
+              <button class="btn-outline" id="resetWheelNamesBtn">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Guided Speaking Prompt Card -->
+        <div class="qa-card">
+          <div class="picked-student-banner">
+            <div>
+              <div class="picked-label">🎤 Selected Speaker (Dari Tempat Duduk)</div>
+              <div class="picked-name" id="selectedStudentName">Ready to Spin! 🎡</div>
+            </div>
+            <span style="font-size:2.2rem;">🌟</span>
+          </div>
+
+          <!-- Teacher Question Card -->
+          <div class="qa-question-box">
+            <div class="qa-question-header">
+              <span style="font-size:0.86rem; font-weight:800; color:var(--red-primary); text-transform:uppercase;">
+                👩‍🏫 Teacher Question <span id="qaCounter">(1 / 8)</span>
+              </span>
+              <button class="btn-outline" id="nextQuestionBtn" style="padding:6px 14px; font-size:0.86rem;">
+                🔀 Next Question
+              </button>
+            </div>
+            <div class="qa-question-text" id="qaQuestionText"></div>
+            <button class="btn-audio" id="btnPlayQaQuestion">🔊 Play Question</button>
+          </div>
+
+          <!-- Green Student Answer Helper Box -->
+          <div class="answer-helper-box">
+            <div class="answer-helper-header">
+              <span class="helper-badge">✅ Student Answer Helper (Sentence Frame)</span>
+              <button class="btn-outline" id="btnPlayQaHint" style="padding:6px 12px; font-size:0.84rem; border-color:var(--green-primary); color:var(--green-dark);">
+                🔊 Audio Hint (Whisper Model)
+              </button>
+            </div>
+            <div class="helper-frame-list" id="qaHelperList"></div>
+          </div>
+
+          <!-- Big Celebratory Applause + Confetti Button -->
+          <button class="btn-gold" id="btnGreatJobStudent" style="width:100%; font-size:1.2rem; padding:16px;">
+            🎉 Great Job! Applause + Confetti 👏
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: CLOSING & REFLECTION ==================== -->
+    <section id="stage-5" class="stage-section" aria-label="Stage 5: Closing and Reflection">
+      <div class="stage-header">
+        <div class="stage-title-wrap">
+          <h1>🏁 Closing &amp; Reflection</h1>
+          <p>Let's check what we learned today and celebrate our brave English speakers!</p>
+        </div>
+        <button class="btn-outline" id="resetReflectionBtn">↺ Reset Reflection</button>
+      </div>
+
+      <!-- What Did We Learn Today? Checklist -->
+      <div style="font-weight:900; font-size:1.15rem; margin-bottom:12px; color:var(--red-dark);">
+        ✅ What Did We Learn Today? (Click each card to check off together!)
+      </div>
+      <div class="recap-grid">
+        <div class="recap-card" data-recap="0">
+          <div class="recap-top">
+            <span style="font-size:2rem;">🏆</span>
+            <div class="recap-check">✓</div>
+          </div>
+          <div class="recap-title">6 Independence Day Games</div>
+          <div class="recap-desc">Sack Race, Tug of War, Tandem Race, Kerupuk Race, Marble in Spoon, &amp; Panjat Pinang.</div>
+        </div>
+
+        <div class="recap-card" data-recap="1">
+          <div class="recap-top">
+            <span style="font-size:2rem;">⏳</span>
+            <div class="recap-check">✓</div>
+          </div>
+          <div class="recap-title">Simple Past Tense Verbs</div>
+          <div class="recap-desc">joined, jumped, fell, pulled, ate, walked, slipped, carried, climbed, won!</div>
+        </div>
+
+        <div class="recap-card" data-recap="2">
+          <div class="recap-top">
+            <span style="font-size:2rem;">🗣️</span>
+            <div class="recap-check">✓</div>
+          </div>
+          <div class="recap-title">Speaking Bravely in English!</div>
+          <div class="recap-desc">We listened to models, practiced together, and answered questions with confidence!</div>
+        </div>
+      </div>
+
+      <!-- Interactive Classroom Mood Check -->
+      <div class="mood-section">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+          <div>
+            <h2 style="font-size:1.45rem; font-weight:900;">How do you feel about speaking English today?</h2>
+            <p style="color:var(--text-muted); font-weight:600;">Raise your hand! Teacher clicks each card to count your votes on screen.</p>
+          </div>
+          <span class="badge-choral" id="totalMoodVotes">✋ Total Votes: 0</span>
+        </div>
+
+        <div class="mood-grid">
+          <div class="mood-card" data-mood="0">
+            <div class="mood-emoji">😄</div>
+            <div class="mood-label">Confident &amp; Happy!</div>
+            <div class="mood-count-row">
+              <button class="mood-minus" data-minus="0" title="Kurangi 1">−</button>
+              <span class="mood-count" id="moodCount0">0</span>
+            </div>
+          </div>
+
+          <div class="mood-card" data-mood="1">
+            <div class="mood-emoji">🙂</div>
+            <div class="mood-label">Better than before</div>
+            <div class="mood-count-row">
+              <button class="mood-minus" data-minus="1" title="Kurangi 1">−</button>
+              <span class="mood-count" id="moodCount1">0</span>
+            </div>
+          </div>
+
+          <div class="mood-card" data-mood="2">
+            <div class="mood-emoji">😅</div>
+            <div class="mood-label">Still a bit shy, but I tried!</div>
+            <div class="mood-count-row">
+              <button class="mood-minus" data-minus="2" title="Kurangi 1">−</button>
+              <span class="mood-count" id="moodCount2">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grand Finale Banner -->
+      <div class="finale-banner">
+        <div>
+          <h2 style="font-size:1.6rem; font-weight:900; color:var(--red-dark);">🌟 You Did Amazing Today, Class 8!</h2>
+          <p style="font-weight:600; color:var(--text-muted);">Every single word you spoke in English is a victory. See you next meeting!</p>
+        </div>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn-audio" data-speak="Great job everyone! You were very brave speaking English today. Thank you and see you next week!">
+            🔊 Closing Audio
+          </button>
+          <button class="btn-primary" id="btnGrandFinale" style="font-size:1.15rem; padding:14px 28px;">
+            👏 Great Job Class! 🎉
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       BOTTOM NAVIGATION FOOTER
+       ======================================================================== -->
+  <footer class="bottom-nav">
+    <button class="btn-outline" id="prevStageBtn">← Previous Stage</button>
+    <div class="bottom-cue" id="bottomStageCue">Stage 1 of 5 • Opening &amp; Warm-Up (3 min)</div>
+    <button class="btn-primary" id="nextStageBtn" style="padding:10px 20px; font-size:0.95rem;">Next Stage →</button>
+  </footer>
+
+  <!-- ========================================================================
+       STAGE 2: VOCABULARY SPOTLIGHT MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="spotlightModal" role="dialog" aria-modal="true" aria-labelledby="spotlightTitle">
+    <div class="modal-box">
+      <button class="modal-close" id="closeSpotlightBtn" aria-label="Close Spotlight">✕</button>
+      <div class="spotlight-grid">
+        <div class="spotlight-art">
+          <div id="spotlightSvgWrap"></div>
+          <h2 id="spotlightTitle" style="font-size:1.9rem; font-weight:900; margin-top:10px; color:var(--text-main);"></h2>
+          <div id="spotlightIndo" class="vocab-id" style="display:inline-block; margin:6px 0 14px; font-size:1.05rem;"></div>
+          <div>
+            <button class="btn-audio" id="spotlightWordAudio" style="width:100%;">🔊 Listen Word</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:0.88rem; font-weight:800; color:var(--red-primary); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:10px;">
+            ⏳ Simple Past Tense Verbs (Present → Past)
+          </div>
+          <div id="spotlightVerbsWrap"></div>
+
+          <div class="example-sentence-card">
+            <div style="font-size:0.82rem; font-weight:800; color:var(--green-dark); text-transform:uppercase; margin-bottom:4px;">
+              🗣️ Choral Speaking Example
+            </div>
+            <div class="example-sentence-text" id="spotlightExample"></div>
+            <button class="btn-audio btn-audio-sm" id="spotlightExampleAudio">🔊 Listen &amp; Repeat Sentence</button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-top:18px; gap:10px;">
+            <button class="btn-outline" id="spotlightPrevBtn">← Prev Game</button>
+            <button class="btn-primary" id="spotlightNextBtn" style="padding:10px 20px; font-size:0.95rem;">Next Game →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       STAGE 4: EDIT STUDENT NAMES MODAL
+       ======================================================================== -->
+  <div class="modal-backdrop" id="editNamesModal" role="dialog" aria-modal="true" aria-labelledby="editNamesTitle">
+    <div class="modal-box" style="max-width:520px;">
+      <button class="modal-close" id="closeEditNamesBtn" aria-label="Close Edit Names">✕</button>
+      <h2 id="editNamesTitle" style="font-size:1.45rem; font-weight:900; color:var(--red-dark);">✏️ Edit Daftar Nama Siswa</h2>
+      <p style="color:var(--text-muted); font-size:0.92rem; margin-top:4px;">
+        Masukkan satu nama siswa per baris (atau pisahkan dengan koma) untuk ditampilkan di roda putar.
+      </p>
+      <textarea id="namesTextarea" class="names-textarea" placeholder="Budi&#10;Siti&#10;Rani"></textarea>
+      <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <button class="btn-outline" id="restoreDefaultNamesBtn">↺ Nama Default (10 Siswa)</button>
+        <button class="btn-primary" id="saveNamesBtn">💾 Simpan ke Roda</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       SLIDE-OVER PANDUAN GURU (TEACHER TALK DRAWER)
+       ======================================================================== -->
+  <div class="drawer-backdrop" id="guideBackdrop"></div>
+  <aside class="drawer-panel" id="guideDrawer" aria-label="Panduan Guru dan Teacher Talk">
+    <div class="drawer-header">
+      <div>
+        <div style="font-size:1.12rem; font-weight:900;">📖 Panduan Guru &amp; Teacher Talk</div>
+        <div style="font-size:0.78rem; opacity:0.82;">Skenario Microteaching 15–20 Menit (Teacher-Centered)</div>
+      </div>
+      <button class="modal-close" id="closeGuideBtn" style="position:static; width:34px; height:34px; font-size:1rem;">✕</button>
+    </div>
+
+    <div class="drawer-tabs" id="guideTabs">
+      <button class="drawer-tab active" data-guide="1">1. Warm-Up</button>
+      <button class="drawer-tab" data-guide="2">2. Vocab</button>
+      <button class="drawer-tab" data-guide="3">3. Mystery Box</button>
+      <button class="drawer-tab" data-guide="4">4. Spin Wheel</button>
+      <button class="drawer-tab" data-guide="5">5. Closing</button>
+    </div>
+
+    <div class="drawer-body" id="guideBody"></div>
+  </aside>
+
+  <!-- ========================================================================
+       JAVASCRIPT: AUDIO SYNTH, SPEECH TTS, SVG ART, GAME LOGIC & WHEEL PHYSICS
+       ======================================================================== -->
+  <script>
+    'use strict';
+
+    /* ========================================================================
+       1. SYNTHESIZED WEB AUDIO API SOUND EFFECTS (100% OFFLINE)
+       ======================================================================== */
+    const AudioEngine = (() => {
+      let ctx = null;
+
+      function getCtx() {
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          return ctx;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // Bright positive chime (C5 -> E5 -> G5 harmonic)
+      function ding() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const notes = [523.25, 659.25, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = idx === 2 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.18, now + idx * 0.06 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.45);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now + idx * 0.06);
+          osc.stop(now + idx * 0.06 + 0.48);
+        });
+      }
+
+      // Gentle playful boop for wrong chip (encouraging, non-harsh)
+      function buzz() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(165, now + 0.22);
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+
+      // Crisp bubble pop for opening boxes / revealing answers
+      function pop() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(340, now);
+        osc.frequency.exponentialRampToValueAtTime(760, now + 0.08);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.12);
+      }
+
+      // Crisp wheel tick per segment
+      function tick() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(880, now);
+        osc.frequency.exponentialRampToValueAtTime(300, now + 0.03);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      }
+
+      // Celebratory triumphant fanfare
+      function fanfare() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const seq = [
+          { f: 523.25, t: 0.00, d: 0.15 },
+          { f: 659.25, t: 0.11, d: 0.15 },
+          { f: 783.99, t: 0.22, d: 0.15 },
+          { f: 1046.5, t: 0.34, d: 0.55 }
+        ];
+        seq.forEach(n => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.f, now + n.t);
+          gain.gain.setValueAtTime(0.001, now + n.t);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + n.t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + n.t + n.d);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now + n.t);
+          osc.stop(now + n.t + n.d + 0.02);
+        });
+      }
+
+      // Synthesized classroom drumroll (filtered noise bursts rising in energy)
+      function drumroll() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const hits = 18;
+        for (let i = 0; i < hits; i++) {
+          const t = now + i * 0.068;
+          const bufferSize = Math.floor(ac.sampleRate * 0.05);
+          const buffer = ac.createBuffer(1, bufferSize, ac.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let j = 0; j < bufferSize; j++) {
+            data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufferSize * 0.32));
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buffer;
+
+          const filter = ac.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 340 + i * 18;
+          filter.Q.value = 1.2;
+
+          const gain = ac.createGain();
+          gain.gain.value = 0.12 + (i / hits) * 0.22;
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+          src.start(t);
+        }
+        // Final cymbal-like splash
+        const endT = now + hits * 0.068;
+        const bufLen = Math.floor(ac.sampleRate * 0.45);
+        const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+        const d = buf.getChannelData(0);
+        for (let j = 0; j < bufLen; j++) {
+          d[j] = (Math.random() * 2 - 1) * Math.exp(-j / (bufLen * 0.28));
+        }
+        const src = ac.createBufferSource();
+        src.buffer = buf;
+        const hp = ac.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 2600;
+        const g = ac.createGain();
+        g.gain.value = 0.22;
+        src.connect(hp);
+        hp.connect(g);
+        g.connect(ac.destination);
+        src.start(endT);
+      }
+
+      // Realistic synthesized classroom applause (layered filtered noise claps)
+      function applause() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const clapCount = 46;
+        for (let i = 0; i < clapCount; i++) {
+          const offset = Math.random() * 1.65;
+          const dur = 0.075 + Math.random() * 0.055;
+          const bufLen = Math.floor(ac.sampleRate * dur);
+          const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let j = 0; j < bufLen; j++) {
+            const env = Math.exp(-j / (bufLen * 0.24));
+            data[j] = (Math.random() * 2 - 1) * env;
+          }
+          const src = ac.createBufferSource();
+          src.buffer = buf;
+
+          const filter = ac.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.value = 950 + Math.random() * 1400;
+          filter.Q.value = 1.4;
+
+          const gain = ac.createGain();
+          const fadeOut = offset > 1.2 ? Math.max(0.1, 1 - (offset - 1.2) / 0.6) : 1;
+          gain.gain.value = (0.09 + Math.random() * 0.11) * fadeOut;
+
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ac.destination);
+          src.start(now + offset);
+        }
+      }
+
+      // Clear school desk bell when timer completes
+      function timerBell() {
+        const ac = getCtx();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [0, 0.25].forEach(delay => {
+          [1180, 2360].forEach((freq, idx) => {
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + delay);
+            gain.gain.setValueAtTime(idx === 0 ? 0.22 : 0.09, now + delay);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + delay + 0.65);
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(now + delay);
+            osc.stop(now + delay + 0.68);
+          });
+        });
+      }
+
+      return { ding, buzz, pop, tick, fanfare, drumroll, applause, timerBell };
+    })();
+
+    /* ========================================================================
+       2. WEB SPEECH API ENGLISH TTS ENGINE (NORMAL 0.95x / SLOW 0.7x)
+       ======================================================================== */
+    const SpeechEngine = (() => {
+      let rate = 0.95;
+      let selectedVoice = null;
+      let activeButton = null;
+
+      function pickVoice() {
+        if (!('speechSynthesis' in window)) return;
+        const voices = window.speechSynthesis.getVoices();
+        if (!voices || !voices.length) return;
+        selectedVoice =
+          voices.find(v => v.lang === 'en-US' && /Google|Samantha|Microsoft|Natural|Aria|Jenny/i.test(v.name)) ||
+          voices.find(v => v.lang === 'en-US') ||
+          voices.find(v => v.lang === 'en-GB') ||
+          voices.find(v => v.lang && v.lang.startsWith('en')) ||
+          null;
+      }
+
+      if ('speechSynthesis' in window) {
+        pickVoice();
+        window.speechSynthesis.onvoiceschanged = pickVoice;
+      }
+
+      function setRate(newRate) {
+        rate = newRate;
+      }
+
+      function clearActive() {
+        if (activeButton) {
+          activeButton.classList.remove('speaking');
+          activeButton = null;
+        }
+      }
+
+      function speak(text, btnEl = null) {
+        if (!('speechSynthesis' in window)) {
+          showToast('Browser tidak mendukung audio TTS. Silakan bacakan secara langsung.');
+          return;
+        }
+        try {
+          window.speechSynthesis.cancel();
+          clearActive();
+
+          if (!selectedVoice) pickVoice();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = selectedVoice ? selectedVoice.lang : 'en-US';
+          if (selectedVoice) utter.voice = selectedVoice;
+          utter.rate = rate;
+          utter.pitch = 1.03;
+
+          if (btnEl) {
+            activeButton = btnEl;
+            btnEl.classList.add('speaking');
+          }
+
+          utter.onend = clearActive;
+          utter.onerror = clearActive;
+
+          window.speechSynthesis.speak(utter);
+        } catch (err) {
+          clearActive();
+          showToast('Audio sedang disiapkan, coba klik sekali lagi.');
+        }
+      }
+
+      function stop() {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        clearActive();
+      }
+
+      return { setRate, speak, stop };
+    })();
+
+    /* ========================================================================
+       3. CONFETTI PARTICLE ENGINE (CANVAS OVERLAY)
+       ======================================================================== */
+    const Confetti = (() => {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+      let rafId = null;
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function launch(count = 110) {
+        const colors = ['#D32F2F', '#FFFFFF', '#F59E0B', '#16A34A', '#2563EB', '#FBBF24'];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 120,
+            vx: (Math.random() - 0.5) * 15,
+            vy: -6 - Math.random() * 11,
+            size: 7 + Math.random() * 7,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vRot: (Math.random() - 0.5) * 14,
+            life: 1
+          });
+        }
+        if (!rafId) animate();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.34; // gravity
+          p.vx *= 0.99;
+          p.rot += p.vRot;
+          p.life -= 0.011;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+          ctx.restore();
+        });
+        particles = particles.filter(p => p.life > 0 && p.y < canvas.height + 40);
+        if (particles.length > 0) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          rafId = null;
+        }
+      }
+
+      return { launch };
+    })();
+
+    /* ========================================================================
+       4. CUSTOM INLINE SVG ILLUSTRATIONS (6 ENGLISH FOR NUSANTARA CH.1 GAMES)
+       ======================================================================== */
+    const GAME_SVGS = {
+      sack: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sack Race illustration">
+          <rect width="260" height="180" rx="18" fill="#FFF7ED"/>
+          <ellipse cx="130" cy="158" rx="85" ry="12" fill="#FED7AA"/>
+          <!-- Finish pole -->
+          <line x1="215" y1="36" x2="215" y2="156" stroke="#78350F" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="217,38 250,48 217,60" fill="#D32F2F"/>
+          <polygon points="217,49 250,48 217,60" fill="#FFFFFF"/>
+          <!-- Jump motion arcs -->
+          <path d="M58,130 Q74,102 92,126" fill="none" stroke="#F59E0B" stroke-width="4" stroke-dasharray="6 5" stroke-linecap="round"/>
+          <!-- Student jumping in burlap sack -->
+          <g transform="translate(88, 22)">
+            <!-- Head -->
+            <circle cx="42" cy="26" r="20" fill="#FDBA74"/>
+            <!-- Hair -->
+            <path d="M22,24 C22,8 62,8 62,24 C56,16 28,16 22,24 Z" fill="#1E293B"/>
+            <!-- Merah Putih Headband -->
+            <rect x="22" y="18" width="40" height="6" rx="2" fill="#D32F2F"/>
+            <path d="M62,21 L74,15 L72,24 Z" fill="#D32F2F"/>
+            <!-- Happy face -->
+            <circle cx="35" cy="28" r="2.6" fill="#1E293B"/>
+            <circle cx="49" cy="28" r="2.6" fill="#1E293B"/>
+            <path d="M36,36 Q42,42 48,36" fill="none" stroke="#9A3412" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Shirt & arms holding sack -->
+            <rect x="24" y="47" width="36" height="24" rx="8" fill="#FFFFFF" stroke="#D32F2F" stroke-width="3"/>
+            <line x1="24" y1="54" x2="14" y2="74" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <line x1="60" y1="54" x2="70" y2="74" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <!-- Burlap Sack -->
+            <path d="M16,70 L68,70 L74,122 Q42,132 10,122 Z" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+            <path d="M22,84 L64,84 M20,98 L66,98 M18,112 L68,112" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4"/>
+          </g>
+        </svg>`,
+
+      tug: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tug of War illustration">
+          <rect width="260" height="180" rx="18" fill="#FEF2F2"/>
+          <ellipse cx="130" cy="156" rx="108" ry="12" fill="#FECACA"/>
+          <!-- Center line -->
+          <line x1="130" y1="138" x2="130" y2="168" stroke="#D32F2F" stroke-width="4" stroke-dasharray="5 4"/>
+          <!-- Rope -->
+          <line x1="26" y1="100" x2="234" y2="100" stroke="#B45309" stroke-width="8" stroke-linecap="round"/>
+          <line x1="26" y1="100" x2="234" y2="100" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 8"/>
+          <!-- Center red ribbon -->
+          <path d="M130,100 L122,126 L130,120 L138,126 Z" fill="#D32F2F"/>
+          <!-- Left Team (2 students leaning left) -->
+          <g transform="translate(36, 48) rotate(-12 30 60)">
+            <circle cx="24" cy="18" r="14" fill="#FDBA74"/>
+            <path d="M10,16 C12,4 36,4 38,16 Z" fill="#1E293B"/>
+            <rect x="12" y="34" width="24" height="34" rx="8" fill="#D32F2F"/>
+            <line x1="20" y1="68" x2="10" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="30" y1="68" x2="36" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="28" y1="44" x2="48" y2="54" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(76, 52) rotate(-10 30 60)">
+            <circle cx="24" cy="18" r="13" fill="#FDBA74"/>
+            <path d="M11,16 C13,5 35,5 37,16 Z" fill="#1E293B"/>
+            <rect x="13" y="33" width="22" height="32" rx="8" fill="#EF4444"/>
+            <line x1="18" y1="65" x2="12" y2="96" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+            <line x1="28" y1="65" x2="34" y2="96" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- Right Team (2 students leaning right) -->
+          <g transform="translate(152, 52) rotate(10 24 60)">
+            <circle cx="24" cy="18" r="13" fill="#FDBA74"/>
+            <path d="M11,16 C13,5 35,5 37,16 Z" fill="#1E293B"/>
+            <rect x="13" y="33" width="22" height="32" rx="8" fill="#2563EB"/>
+            <line x1="18" y1="65" x2="12" y2="96" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+            <line x1="28" y1="65" x2="34" y2="96" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(188, 48) rotate(12 24 60)">
+            <circle cx="24" cy="18" r="14" fill="#FDBA74"/>
+            <path d="M10,16 C12,4 36,4 38,16 Z" fill="#1E293B"/>
+            <rect x="12" y="34" width="24" height="34" rx="8" fill="#1D4ED8"/>
+            <line x1="18" y1="68" x2="10" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="28" y1="68" x2="36" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <!-- Effort sparkles -->
+          <text x="118" y="42" font-size="22">💪</text>
+        </svg>`,
+
+      tandem: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tandem Race Bakiak illustration">
+          <rect width="260" height="180" rx="18" fill="#EFF6FF"/>
+          <ellipse cx="130" cy="158" rx="100" ry="12" fill="#BFDBFE"/>
+          <!-- Long wooden Bakiak sandals -->
+          <rect x="38" y="142" width="184" height="14" rx="6" fill="#D97706" stroke="#92400E" stroke-width="3"/>
+          <!-- Straps -->
+          <rect x="66" y="136" width="20" height="8" rx="4" fill="#D32F2F"/>
+          <rect x="120" y="136" width="20" height="8" rx="4" fill="#D32F2F"/>
+          <rect x="174" y="136" width="20" height="8" rx="4" fill="#D32F2F"/>
+          <!-- 3 Friends stepping together holding shoulders -->
+          <!-- Friend 1 -->
+          <g transform="translate(52, 42)">
+            <circle cx="24" cy="20" r="15" fill="#FDBA74"/>
+            <path d="M9,18 C10,5 38,5 39,18 Z" fill="#1E293B"/>
+            <rect x="12" y="36" width="24" height="36" rx="8" fill="#D32F2F"/>
+            <line x1="18" y1="72" x2="20" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="30" y1="72" x2="28" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="34" y1="44" x2="66" y2="44" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- Friend 2 -->
+          <g transform="translate(106, 42)">
+            <circle cx="24" cy="20" r="15" fill="#FDBA74"/>
+            <path d="M9,18 C10,5 38,5 39,18 Z" fill="#1E293B"/>
+            <rect x="12" y="36" width="24" height="36" rx="8" fill="#FFFFFF" stroke="#D32F2F" stroke-width="2.5"/>
+            <line x1="18" y1="72" x2="20" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="30" y1="72" x2="28" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="34" y1="44" x2="66" y2="44" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- Friend 3 -->
+          <g transform="translate(160, 42)">
+            <circle cx="24" cy="20" r="15" fill="#FDBA74"/>
+            <path d="M9,18 C10,5 38,5 39,18 Z" fill="#1E293B"/>
+            <rect x="12" y="36" width="24" height="36" rx="8" fill="#F59E0B"/>
+            <line x1="18" y1="72" x2="20" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="30" y1="72" x2="28" y2="100" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+          </g>
+          <text x="84" y="30" font-size="15" font-weight="900" fill="#1D4ED8">Left! Right! Left!</text>
+        </svg>`,
+
+      kerupuk: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kerupuk Race illustration">
+          <rect width="260" height="180" rx="18" fill="#FFFBEB"/>
+          <!-- Top hanging string line -->
+          <line x1="16" y1="22" x2="244" y2="22" stroke="#D32F2F" stroke-width="4"/>
+          <line x1="145" y1="22" x2="145" y2="74" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <!-- Crispy Wavy Kerupuk -->
+          <g transform="translate(145, 86)">
+            <path d="M-24,-10 C-18,-24 0,-22 8,-14 C22,-22 30,-6 22,6 C28,18 10,24 -2,16 C-16,24 -28,10 -20,-2 Z" fill="#FFF7ED" stroke="#F59E0B" stroke-width="3.5"/>
+            <path d="M-12,-4 Q0,-10 10,-2 M-10,6 Q2,12 12,4" fill="none" stroke="#FCD34D" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <!-- Girl (Monita) reaching up to bite, hands behind back -->
+          <g transform="translate(60, 62)">
+            <!-- Hair / Hijab / Ponytail -->
+            <circle cx="32" cy="24" r="22" fill="#1E293B"/>
+            <circle cx="40" cy="30" r="20" fill="#FDBA74"/>
+            <path d="M22,22 Q36,8 56,22 C50,12 28,12 22,22 Z" fill="#1E293B"/>
+            <!-- Wide open mouth reaching for kerupuk -->
+            <circle cx="48" cy="26" r="2.8" fill="#1E293B"/>
+            <ellipse cx="56" cy="37" rx="7" ry="6" fill="#B91C1C"/>
+            <!-- Body leaning forward -->
+            <path d="M20,52 L54,52 L60,104 L14,104 Z" fill="#D32F2F"/>
+            <!-- Hands tied behind back -->
+            <path d="M22,62 Q4,78 20,90" fill="none" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <text x="184" y="64" font-size="16" font-weight="900" fill="#B45309">Crunch!</text>
+        </svg>`,
+
+      marble: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Marble in Spoon Race illustration">
+          <rect width="260" height="180" rx="18" fill="#F0FDF4"/>
+          <ellipse cx="130" cy="158" rx="90" ry="12" fill="#BBF7D0"/>
+          <!-- Student (Pipit) walking carefully with spoon -->
+          <g transform="translate(66, 28)">
+            <!-- Head -->
+            <circle cx="46" cy="28" r="21" fill="#FDBA74"/>
+            <!-- Cute bob hair -->
+            <path d="M23,28 C23,4 69,4 69,28 C64,14 28,14 23,28 Z" fill="#1E293B"/>
+            <circle cx="24" cy="34" r="7" fill="#D32F2F"/>
+            <!-- Focused eyes -->
+            <circle cx="52" cy="26" r="2.6" fill="#1E293B"/>
+            <path d="M46,20 L58,21" stroke="#1E293B" stroke-width="2" stroke-linecap="round"/>
+            <!-- Spoon held in mouth -->
+            <line x1="60" y1="38" x2="112" y2="38" stroke="#94A3B8" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="122" cy="38" rx="14" ry="7" fill="#CBD5E1" stroke="#64748B" stroke-width="2.5"/>
+            <!-- Glossy Blue Marble -->
+            <circle cx="122" cy="30" r="10" fill="#2563EB" stroke="#1D4ED8" stroke-width="2"/>
+            <circle cx="119" cy="26" r="3" fill="#93C5FD"/>
+            <!-- Shirt -->
+            <rect x="28" y="51" width="36" height="44" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="3"/>
+            <!-- Balancing arms -->
+            <line x1="28" y1="62" x2="6" y2="70" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <line x1="64" y1="62" x2="88" y2="68" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+            <!-- Walking legs -->
+            <line x1="38" y1="95" x2="30" y2="128" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+            <line x1="54" y1="95" x2="64" y2="128" stroke="#1E293B" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </svg>`,
+
+      pinang: `
+        <svg viewBox="0 0 260 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Panjat Pinang illustration">
+          <rect width="260" height="180" rx="18" fill="#FEFCE8"/>
+          <ellipse cx="130" cy="164" rx="95" ry="10" fill="#FDE68A"/>
+          <!-- Tall Golden Slippery Pole -->
+          <rect x="122" y="28" width="16" height="136" rx="4" fill="#D97706" stroke="#92400E" stroke-width="2.5"/>
+          <!-- Prize Wheel at Top -->
+          <ellipse cx="130" cy="32" rx="52" ry="12" fill="none" stroke="#B71C1C" stroke-width="5"/>
+          <!-- Hanging prizes -->
+          <rect x="84" y="34" width="16" height="18" rx="3" fill="#2563EB"/>
+          <rect x="158" y="34" width="18" height="16" rx="3" fill="#16A34A"/>
+          <circle cx="130" cy="18" r="9" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
+          <polygon points="130,6 154,13 130,20" fill="#D32F2F"/>
+          <!-- Boy 1 standing at bottom -->
+          <g transform="translate(88, 102)">
+            <circle cx="24" cy="14" r="12" fill="#FDBA74"/>
+            <rect x="13" y="27" width="22" height="26" rx="6" fill="#D32F2F"/>
+            <line x1="18" y1="53" x2="14" y2="62" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+            <line x1="30" y1="53" x2="34" y2="62" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <!-- Boy 2 climbing up reaching for prize -->
+          <g transform="translate(114, 52)">
+            <circle cx="28" cy="14" r="12" fill="#FDBA74"/>
+            <path d="M16,13 C18,3 38,3 40,13 Z" fill="#1E293B"/>
+            <rect x="17" y="27" width="22" height="28" rx="6" fill="#F59E0B"/>
+            <line x1="20" y1="30" x2="10" y2="10" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+            <line x1="36" y1="30" x2="48" y2="8" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+            <line x1="22" y1="55" x2="16" y2="74" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+            <line x1="34" y1="55" x2="36" y2="74" stroke="#1E293B" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>`
+    };
+
+    /* ========================================================================
+       5. CURRICULUM DATA (ENGLISH FOR NUSANTARA GRADE VIII - CHAPTER 1)
+       ======================================================================== */
+    const VOCAB_GAMES = [
+      {
+        id: 'sack',
+        en: 'Sack Race',
+        indo: 'Balap Karung',
+        verbs: [
+          { present: 'jump', past: 'jumped', indo: 'melompat' },
+          { present: 'fall', past: 'fell', indo: 'jatuh' }
+        ],
+        example: 'Galang jumped in the sack race, and then he fell!',
+        svg: GAME_SVGS.sack
+      },
+      {
+        id: 'tug',
+        en: 'Tug of War',
+        indo: 'Tarik Tambang',
+        verbs: [
+          { present: 'pull', past: 'pulled', indo: 'menarik' },
+          { present: 'win', past: 'won', indo: 'menang' }
+        ],
+        example: 'Andre and his team pulled the rope hard and won!',
+        svg: GAME_SVGS.tug
+      },
+      {
+        id: 'tandem',
+        en: 'Tandem Race',
+        indo: 'Lomba Bakiak',
+        verbs: [
+          { present: 'walk', past: 'walked', indo: 'berjalan' },
+          { present: 'slip', past: 'slipped', indo: 'terpeleset' }
+        ],
+        example: 'They walked together in the tandem race, but they slipped!',
+        svg: GAME_SVGS.tandem
+      },
+      {
+        id: 'kerupuk',
+        en: 'Kerupuk Race',
+        indo: 'Lomba Makan Kerupuk',
+        verbs: [
+          { present: 'eat', past: 'ate', indo: 'makan' },
+          { present: 'bite', past: 'bit', indo: 'menggigit' }
+        ],
+        example: 'Monita bit the cracker and ate it very fast!',
+        svg: GAME_SVGS.kerupuk
+      },
+      {
+        id: 'marble',
+        en: 'Marble in Spoon Race',
+        indo: 'Balap Kelereng',
+        verbs: [
+          { present: 'carry', past: 'carried', indo: 'membawa' },
+          { present: 'drop', past: 'dropped', indo: 'menjatuhkan' }
+        ],
+        example: 'Pipit carried the spoon carefully, but she dropped the marble.',
+        svg: GAME_SVGS.marble
+      },
+      {
+        id: 'pinang',
+        en: 'Panjat Pinang',
+        indo: 'Panjat Pinang (Pole Climbing)',
+        verbs: [
+          { present: 'climb', past: 'climbed', indo: 'memanjat' },
+          { present: 'reach', past: 'reached', indo: 'meraih' }
+        ],
+        example: 'The boys climbed the slippery pole and reached the prize!',
+        svg: GAME_SVGS.pinang
+      }
+    ];
+
+    const MYSTERY_BOXES = [
+      {
+        num: 1,
+        character: "Galang's Sack Race",
+        svg: GAME_SVGS.sack,
+        parts: ['Last August, Galang joined the ', '. Suddenly, he ', '. It was ', '!'],
+        answers: ['sack race', 'fell', 'funny'],
+        choices: ['sack race', 'fell', 'funny', 'won', 'climbed']
+      },
+      {
+        num: 2,
+        character: "Monita's Kerupuk Race",
+        svg: GAME_SVGS.kerupuk,
+        parts: ['Yesterday, Monita joined the ', '. She ', ' the cracker fast and ', '!'],
+        answers: ['kerupuk race', 'ate', 'won'],
+        choices: ['kerupuk race', 'ate', 'won', 'dropped', 'slipped']
+      },
+      {
+        num: 3,
+        character: "Andre's Tug of War",
+        svg: GAME_SVGS.tug,
+        parts: ["On August 17th, Andre's team played ", '. They ', ' the rope hard. They were ', '!'],
+        answers: ['tug of war', 'pulled', 'strong'],
+        choices: ['tug of war', 'pulled', 'strong', 'ate', 'sack race']
+      },
+      {
+        num: 4,
+        character: "Pipit's Marble Race",
+        svg: GAME_SVGS.marble,
+        parts: ['Pipit joined the ', '. She ', ' the spoon, but she ', ' the marble!'],
+        answers: ['marble in spoon race', 'carried', 'dropped'],
+        choices: ['marble in spoon race', 'carried', 'dropped', 'pulled', 'reached']
+      },
+      {
+        num: 5,
+        character: 'Galang & Friends (Tandem)',
+        svg: GAME_SVGS.tandem,
+        parts: ['Galang and his friends joined the ', '. They ', ' together, then they ', '!'],
+        answers: ['tandem race', 'walked', 'slipped'],
+        choices: ['tandem race', 'walked', 'slipped', 'climbed', 'bit']
+      },
+      {
+        num: 6,
+        character: 'The Boys in Panjat Pinang',
+        svg: GAME_SVGS.pinang,
+        parts: ['The boys joined ', '. They ', ' the slippery pole and ', ' the prize!'],
+        answers: ['panjat pinang', 'climbed', 'reached'],
+        choices: ['panjat pinang', 'climbed', 'reached', 'fell', 'kerupuk race']
+      }
+    ];
+
+    const QA_PROMPTS = [
+      {
+        q: 'Did you join the sack race on August 17th?',
+        helpers: [
+          'Yes, I did! I joined the <span class="helper-blank">sack race</span>.',
+          'No, I didn\'t. I joined the <span class="helper-blank">kerupuk race</span> / I watched.'
+        ],
+        audioHint: 'Yes, I did! I joined the sack race. Or: No, I didn\'t. I watched the games.'
+      },
+      {
+        q: 'What Independence Day game did you like the most?',
+        helpers: [
+          'I liked the <span class="helper-blank">tug of war / kerupuk race</span>.',
+          'Because it was <span class="helper-blank">fun / exciting</span>!'
+        ],
+        audioHint: 'I liked the kerupuk race because it was very fun!'
+      },
+      {
+        q: 'Did Galang win the sack race, or did he fall?',
+        helpers: [
+          'No, he didn\'t win. He <span class="helper-blank">fell</span>!',
+          'It was very <span class="helper-blank">funny</span>!'
+        ],
+        audioHint: 'No, he didn\'t win. He fell! It was very funny!'
+      },
+      {
+        q: 'Was the tandem race (bakiak) easy or hard?',
+        helpers: [
+          'I think it was <span class="helper-blank">hard / funny</span>.',
+          'Because we must walk <span class="helper-blank">together</span>!'
+        ],
+        audioHint: 'I think it was hard because we must walk together!'
+      },
+      {
+        q: 'Did you win a prize on August 17th?',
+        helpers: [
+          'Yes, I did! I <span class="helper-blank">won</span> a prize!',
+          'No, I didn\'t, but I was <span class="helper-blank">happy</span>!'
+        ],
+        audioHint: 'Yes, I did! I won a prize. Or: No, I didn\'t, but I was happy!'
+      },
+      {
+        q: 'Who ate the kerupuk very fast and won?',
+        helpers: [
+          '<span class="helper-blank">Monita</span> ate the kerupuk very fast!',
+          'She <span class="helper-blank">won</span> the kerupuk race!'
+        ],
+        audioHint: 'Monita ate the kerupuk very fast and she won!'
+      },
+      {
+        q: 'What did the boys do in Panjat Pinang?',
+        helpers: [
+          'They <span class="helper-blank">climbed</span> the slippery pole.',
+          'And they <span class="helper-blank">reached</span> the prize!'
+        ],
+        audioHint: 'They climbed the slippery pole and reached the prize!'
+      },
+      {
+        q: 'How did you feel on Independence Day?',
+        helpers: [
+          'I felt very <span class="helper-blank">happy / excited</span>!',
+          'I <span class="helper-blank">enjoyed</span> the celebration!'
+        ],
+        audioHint: 'I felt very happy! I enjoyed the celebration!'
+      }
+    ];
+
+    const TEACHER_GUIDES = {
+      1: {
+        title: 'Stage 1: Opening & Warm-Up (3 Menit)',
+        goal: 'Mencairkan suasana kelas, mengaktifkan pengetahuan awal siswa tentang 17 Agustus, dan membiasakan siswa bersuara secara serempak (Choral Speaking).',
+        talks: [
+          '"Good morning, everyone! How are you today? Look at the screen—red and white flags! What special day is this?"',
+          '"Let\'s listen to Question 1 together. Repeat after the audio, okay? One, two, three!"',
+          '"Awesome! Now let\'s open the Answer Helper. Read it loud and proud together: We celebrate it on August 17th!"'
+        ],
+        tips: [
+          'Jangan menunjuk siswa individu di tahap ini agar siswa pemalu merasa aman terlebih dahulu.',
+          'Gunakan tombol Slow (0.7x) di pojok kanan atas jika siswa kesulitan menangkap pelafalan "seventeenth".',
+          'Klik tombol 👏 Applause setiap kali kelas berhasil membaca serempak dengan kompak.'
+        ]
+      },
+      2: {
+        title: 'Stage 2: Vocab & Past Tense Drill (4 Menit)',
+        goal: 'Memperkenalkan 6 nama lomba 17-an dari buku English for Nusantara beserta perubahan kata kerja Simple Past Tense (V1 → V2).',
+        talks: [
+          '"Look at these 6 fun games! Which one is your favorite? Let\'s zoom in on number 1: Sack Race!"',
+          '"Listen carefully to the past verb: jump... jumped! Fall... fell! Say it with me and do the action!"',
+          '"Now let\'s read the sentence together like a choir: Galang jumped in the sack race!"'
+        ],
+        tips: [
+          'Klik kartu untuk membuka tampilan Spotlight agar terlihat jelas sampai bangku belakang.',
+          'Ajak siswa menambahkan gestur tangan sederhana (lompat kecil untuk jumped, tarik tali untuk pulled) agar rasa malu berkurang.',
+          'Gunakan tombol "Hide Bahasa Indonesia" setelah 3 kartu untuk mengetes ingatan kelas secara seru.'
+        ]
+      },
+      3: {
+        title: 'Stage 3: Mystery Box Game (6 Menit)',
+        goal: 'Melatih siswa menyusun dan mengucapkan kalimat naratif sederhana (Simple Past Tense) melalui gamifikasi berbasis kelas.',
+        talks: [
+          '"It\'s game time! Who wants to choose a lucky number from 1 to 6? Shout your number!"',
+          '"Look at the picture! It\'s Galang! Which word from the Word Bank goes into the golden box? Shout it out!"',
+          '"Ding! Correct! Now listen to the full story, then everyone reads it together!"'
+        ],
+        tips: [
+          'Biarkan seluruh kelas berteriak menebak kata bersama-sama agar siswa yang pemalu ikut terbawa antusiasme.',
+          'Jika kelas menebak kata yang salah, tertawalah ringan ("Oops, almost! Try again!")—suara buzz dibuat ramah agar siswa tidak takut salah.',
+          'Cukup buka 3–4 kotak selama microteaching (sesuaikan dengan sisa waktu menggunakan Timer di atas).'
+        ]
+      },
+      4: {
+        title: 'Stage 4: Spin the Wheel Q&A (5 Menit)',
+        goal: 'Transisi lembut dari berbicara serempak ke berbicara individu terbimbing (Guided Speaking) dari tempat duduk tanpa tekanan maju ke depan kelas.',
+        talks: [
+          '"Now let\'s spin the magic wheel! Don\'t worry—you do NOT have to stand in front of the class. Just speak from your chair!"',
+          '"Look at the big GREEN box on the screen. That is your cheat sheet! Ready? Let\'s spin!"',
+          '"Wow, congratulations [Name]! Here is your question. Take your time—you can read the green box!"'
+        ],
+        tips: [
+          'Klik "Edit Nama Siswa" sebelum tampil untuk memasukkan nama teman-teman mahasiswa (roleplay siswa kelas 8).',
+          'Jika siswa yang terpilih terlihat gugup atau diam, klik tombol "🔊 Audio Hint (Whisper Model)" agar ia cukup menirukan model suara.',
+          'Segera klik "🎉 Great Job! Applause + Confetti" begitu siswa selesai menjawab untuk memberi penguatan positif instan.'
+        ]
+      },
+      5: {
+        title: 'Stage 5: Closing & Reflection (2 Menit)',
+        goal: 'Menyimpulkan materi bersama secara lisan dan melakukan refleksi kepercayaan diri siswa terhadap kemampuan speaking mereka.',
+        talks: [
+          '"Before we finish, let\'s check what we learned today! Number one... yes, 6 Independence Day games!"',
+          '"Now, honest check! Raise your hand: Who feels Confident and Happy speaking English today? Who feels Better than before?"',
+          '"Even if you still feel a bit shy, you tried today and that is awesome! Give yourselves a huge applause!"'
+        ],
+        tips: [
+          'Validasi siswa yang memilih "Still a bit shy, but I tried!"—berikan apresiasi tinggi atas usaha mereka.',
+          'Akhiri sesi microteaching dengan klik tombol "👏 Great Job Class!" untuk menutup presentasi dengan berkesan di mata dosen.'
+        ]
+      }
+    };
+
+    const STAGE_META = [
+      'Stage 1 of 5 • Opening & Warm-Up (3 min)',
+      'Stage 2 of 5 • Vocab & Past Tense Drill (4 min)',
+      'Stage 3 of 5 • Mystery Box Speaking Game (6 min)',
+      'Stage 4 of 5 • Spin the Wheel Guided Q&A (5 min)',
+      'Stage 5 of 5 • Closing & Reflection (2 min)'
+    ];
+
+    /* ========================================================================
+       6. APP STATE & HELPERS
+       ======================================================================== */
+    let currentStage = 1;
+    let hideIndo = false;
+    let spotlightIndex = 0;
+
+    // Mystery Box State
+    const completedBoxes = new Set();
+    let activeBoxIndex = null;
+    let filledBlanks = [];
+    let activeSlotIdx = 0;
+
+    // Wheel State
+    const DEFAULT_STUDENTS = ['Budi', 'Siti', 'Rani', 'Dimas', 'Putra', 'Ayu', 'Fajar', 'Naila', 'Reza', 'Dina'];
+    let allStudents = [...DEFAULT_STUDENTS];
+    let wheelStudents = [...DEFAULT_STUDENTS];
+    let wheelAngle = 0;
+    let wheelVelocity = 0;
+    let isSpinning = false;
+    let lastSegmentIndex = -1;
+    let currentQaIndex = 0;
+
+    // Mood Tally State
+    const moodVotes = [0, 0, 0];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    /* ========================================================================
+       7. NAVIGATION & STAGE SWITCHING
+       ======================================================================== */
+    function goToStage(num) {
+      if (num < 1 || num > 5) return;
+      SpeechEngine.stop();
+      currentStage = num;
+
+      document.querySelectorAll('.stage-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`stage-${num}`).classList.add('active');
+
+      document.querySelectorAll('.stage-pill').forEach(pill => {
+        pill.classList.toggle('active', Number(pill.dataset.stage) === num);
+      });
+
+      document.getElementById('bottomStageCue').textContent = STAGE_META[num - 1];
+      document.getElementById('prevStageBtn').disabled = num === 1;
+      document.getElementById('prevStageBtn').style.opacity = num === 1 ? '0.45' : '1';
+      document.getElementById('nextStageBtn').textContent = num === 5 ? '🎉 Finish Lesson' : 'Next Stage →';
+
+      // Ensure wheel canvas sizes properly when entering Stage 4
+      if (num === 4) {
+        requestAnimationFrame(resizeAndDrawWheel);
+      }
+
+      // Sync teacher guide drawer tab if open
+      renderGuide(num);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.stage-pill').forEach(pill => {
+      pill.addEventListener('click', () => goToStage(Number(pill.dataset.stage)));
+    });
+
+    document.getElementById('prevStageBtn').addEventListener('click', () => goToStage(currentStage - 1));
+    document.getElementById('nextStageBtn').addEventListener('click', () => {
+      if (currentStage < 5) {
+        goToStage(currentStage + 1);
+      } else {
+        AudioEngine.applause();
+        Confetti.launch(150);
+        showToast('🎉 Microteaching selesai dengan luar biasa!');
+      }
+    });
+
+    // Keyboard shortcuts (Left / Right arrows when modals/inputs aren't active)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAllModals();
+        return;
+      }
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'TEXTAREA' || tag === 'INPUT') return;
+      if (document.querySelector('.modal-backdrop.open')) return;
+
+      if (e.key === 'ArrowRight' && currentStage < 5) goToStage(currentStage + 1);
+      if (e.key === 'ArrowLeft' && currentStage > 1) goToStage(currentStage - 1);
+    });
+
+    /* ========================================================================
+       8. TEACHER CONTROL BAR (SPEED, SFX, COUNTDOWN TIMER, GUIDE DRAWER)
+       ======================================================================== */
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const rate = parseFloat(btn.dataset.rate);
+        SpeechEngine.setRate(rate);
+        showToast(rate < 0.8 ? '🐢 Audio Speed: Slow (0.7x) — Cocok untuk pemula' : '🔊 Audio Speed: Normal (0.95x)');
+      });
+    });
+
+    document.getElementById('btnSfxApplause').addEventListener('click', () => {
+      AudioEngine.applause();
+      showToast('👏 Class Applause!');
+    });
+    document.getElementById('btnSfxDing').addEventListener('click', () => AudioEngine.ding());
+    document.getElementById('btnSfxDrumroll').addEventListener('click', () => AudioEngine.drumroll());
+
+    // Countdown Timer Popover Logic
+    let timerSeconds = 60;
+    let timerInitial = 60;
+    let timerInterval = null;
+
+    const timerPopover = document.getElementById('timerPopover');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerNavBadge = document.getElementById('timerNavBadge');
+    const btnTimerToggle = document.getElementById('btnTimerToggle');
+    const timerStartPause = document.getElementById('timerStartPause');
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const formatted = formatMMSS(timerSeconds);
+      timerDisplay.textContent = formatted;
+      if (timerInterval) {
+        timerNavBadge.textContent = formatted;
+        btnTimerToggle.classList.add('timer-running');
+        timerStartPause.textContent = '⏸ Pause';
+      } else {
+        timerNavBadge.textContent = timerSeconds !== timerInitial && timerSeconds > 0 ? formatted : '';
+        btnTimerToggle.classList.remove('timer-running');
+        timerStartPause.textContent = '▶ Start';
+      }
+    }
+
+    btnTimerToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      timerPopover.classList.toggle('open');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!timerPopover.contains(e.target) && e.target !== btnTimerToggle) {
+        timerPopover.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.timer-presets button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerInitial = Number(btn.dataset.sec);
+        timerSeconds = timerInitial;
+        AudioEngine.pop();
+        updateTimerUI();
+      });
+    });
+
+    timerStartPause.addEventListener('click', () => {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      } else {
+        if (timerSeconds <= 0) timerSeconds = timerInitial;
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          if (timerSeconds <= 0) {
+            timerSeconds = 0;
+            clearInterval(timerInterval);
+            timerInterval = null;
+            AudioEngine.timerBell();
+            showToast('⏱️ Time is up! Great effort, class!');
+          }
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    });
+
+    document.getElementById('timerReset').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = timerInitial;
+      updateTimerUI();
+    });
+
+    // Slide-Over Teacher Guide Drawer
+    const guideBackdrop = document.getElementById('guideBackdrop');
+    const guideDrawer = document.getElementById('guideDrawer');
+    const guideBody = document.getElementById('guideBody');
+
+    function renderGuide(stageNum) {
+      const data = TEACHER_GUIDES[stageNum];
+      document.querySelectorAll('.drawer-tab').forEach(t => {
+        t.classList.toggle('active', Number(t.dataset.guide) === stageNum);
+      });
+      guideBody.innerHTML = `
+        <div class="guide-block">
+          <h4>🎯 ${data.title}</h4>
+          <p style="font-size:0.93rem; color:var(--text-main); font-weight:600;">${data.goal}</p>
+        </div>
+        <div class="guide-block">
+          <h4>🗣️ Teacher Talk (Naskah Bahasa Inggris)</h4>
+          ${data.talks.map(t => `<div class="teacher-talk-quote">${t}</div>`).join('')}
+        </div>
+        <div class="guide-block">
+          <h4>💡 Tips Menghadapi Siswa Pemalu</h4>
+          <ul class="guide-list">
+            ${data.tips.map(tip => `<li>${tip}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function openGuide() {
+      renderGuide(currentStage);
+      guideBackdrop.classList.add('open');
+      guideDrawer.classList.add('open');
+    }
+
+    function closeGuide() {
+      guideBackdrop.classList.remove('open');
+      guideDrawer.classList.remove('open');
+    }
+
+    document.getElementById('openGuideBtn').addEventListener('click', openGuide);
+    document.getElementById('closeGuideBtn').addEventListener('click', closeGuide);
+    guideBackdrop.addEventListener('click', closeGuide);
+
+    document.querySelectorAll('.drawer-tab').forEach(tab => {
+      tab.addEventListener('click', () => renderGuide(Number(tab.dataset.guide)));
+    });
+
+    /* ========================================================================
+       9. STAGE 1: WARM-UP INTERACTIONS & GENERIC AUDIO BUTTONS
+       ======================================================================== */
+    document.body.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('[data-speak]');
+      if (speakBtn) {
+        e.stopPropagation();
+        SpeechEngine.speak(speakBtn.dataset.speak, speakBtn);
+        return;
+      }
+
+      const revealBtn = e.target.closest('[data-reveal]');
+      if (revealBtn) {
+        const target = document.getElementById(revealBtn.dataset.reveal);
+        if (target) {
+          const isVisible = target.classList.toggle('visible');
+          revealBtn.textContent = isVisible ? '🙈 Hide Answer Helper' : '👀 Show Answer Helper';
+          if (isVisible) AudioEngine.pop();
+        }
+      }
+    });
+
+    /* ========================================================================
+       10. STAGE 2: VOCABULARY FLASHCARDS & SPOTLIGHT MODAL
+       ======================================================================== */
+    const vocabGrid = document.getElementById('vocabGrid');
+    const toggleIndoBtn = document.getElementById('toggleIndoBtn');
+
+    function renderVocabGrid() {
+      vocabGrid.innerHTML = VOCAB_GAMES.map((g, idx) => `
+        <div class="vocab-card" data-vocab-idx="${idx}" tabindex="0" role="button" aria-label="Open ${g.en} spotlight">
+          <div class="vocab-svg-box">${g.svg}</div>
+          <div class="vocab-en">${g.en}</div>
+          <div class="vocab-id">${g.indo}</div>
+          <div class="verb-pills">
+            ${g.verbs.map(v => `<span class="verb-pill">${v.present} → ${v.past}</span>`).join('')}
+          </div>
+          <div class="vocab-card-footer">
+            <button class="btn-audio btn-audio-sm" data-speak="${g.en}">🔊 Hear</button>
+            <span class="spotlight-hint">Zoom In 🔍</span>
+          </div>
+        </div>
+      `).join('');
+
+      vocabGrid.querySelectorAll('.vocab-card').forEach(card => {
+        card.addEventListener('click', () => openSpotlight(Number(card.dataset.vocabIdx)));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openSpotlight(Number(card.dataset.vocabIdx));
+          }
+        });
+      });
+    }
+
+    toggleIndoBtn.addEventListener('click', () => {
+      hideIndo = !hideIndo;
+      vocabGrid.classList.toggle('hide-indo', hideIndo);
+      toggleIndoBtn.textContent = hideIndo ? '🇮🇩 Show Bahasa Indonesia' : '🇮🇩 Hide Bahasa Indonesia';
+      AudioEngine.pop();
+    });
+
+    // Spotlight Modal
+    const spotlightModal = document.getElementById('spotlightModal');
+
+    function openSpotlight(idx) {
+      spotlightIndex = (idx + VOCAB_GAMES.length) % VOCAB_GAMES.length;
+      const g = VOCAB_GAMES[spotlightIndex];
+      AudioEngine.pop();
+
+      document.getElementById('spotlightSvgWrap').innerHTML = g.svg;
+      document.getElementById('spotlightTitle').textContent = g.en;
+      const indoEl = document.getElementById('spotlightIndo');
+      indoEl.textContent = g.indo;
+      indoEl.style.display = hideIndo ? 'none' : 'inline-block';
+
+      const wordBtn = document.getElementById('spotlightWordAudio');
+      wordBtn.dataset.speak = g.en;
+
+      document.getElementById('spotlightVerbsWrap').innerHTML = g.verbs.map(v => `
+        <div class="verb-transform-row">
+          <div class="verb-pair">
+            <span class="v-present">${v.present}</span>
+            <span class="v-arrow">➜</span>
+            <span class="v-past">${v.past}</span>
+            <span class="v-indo">${hideIndo ? '' : '(' + v.indo + ')'}</span>
+          </div>
+          <button class="btn-audio btn-audio-sm" data-speak="${v.present}. ${v.past}.">🔊 Drill</button>
+        </div>
+      `).join('');
+
+      document.getElementById('spotlightExample').textContent = `"${g.example}"`;
+      document.getElementById('spotlightExampleAudio').dataset.speak = g.example;
+
+      spotlightModal.classList.add('open');
+    }
+
+    document.getElementById('closeSpotlightBtn').addEventListener('click', () => {
+      SpeechEngine.stop();
+      spotlightModal.classList.remove('open');
+    });
+    spotlightModal.addEventListener('click', (e) => {
+      if (e.target === spotlightModal) {
+        SpeechEngine.stop();
+        spotlightModal.classList.remove('open');
+      }
+    });
+    document.getElementById('spotlightPrevBtn').addEventListener('click', () => openSpotlight(spotlightIndex - 1));
+    document.getElementById('spotlightNextBtn').addEventListener('click', () => openSpotlight(spotlightIndex + 1));
+
+    /* ========================================================================
+       11. STAGE 3: MYSTERY BOX INTERACTIVE GAME
+       ======================================================================== */
+    const mysteryGrid = document.getElementById('mysteryGrid');
+    const mysteryPanel = document.getElementById('mysteryChallengePanel');
+    const mysteryProgressBadge = document.getElementById('mysteryProgressBadge');
+
+    function renderMysteryGrid() {
+      mysteryProgressBadge.textContent = `🏆 Completed: ${completedBoxes.size} / ${MYSTERY_BOXES.length}`;
+      mysteryGrid.innerHTML = MYSTERY_BOXES.map((box, idx) => {
+        const done = completedBoxes.has(idx);
+        return `
+          <div class="mystery-box ${done ? 'completed' : ''}" data-box-idx="${idx}" tabindex="0" role="button">
+            ${done ? '<span class="done-badge">✓ Done</span>' : ''}
+            <div class="mystery-num">${done ? '✓' : box.num}</div>
+            <div class="mystery-label">${done ? box.character : 'Mystery Box #' + box.num}</div>
+          </div>
+        `;
+      }).join('');
+
+      mysteryGrid.querySelectorAll('.mystery-box').forEach(el => {
+        el.addEventListener('click', () => openMysteryBox(Number(el.dataset.boxIdx)));
+      });
+    }
+
+    function openMysteryBox(idx) {
+      activeBoxIndex = idx;
+      const box = MYSTERY_BOXES[idx];
+      AudioEngine.pop();
+
+      filledBlanks = new Array(box.answers.length).fill(null);
+      activeSlotIdx = 0;
+
+      mysteryGrid.style.display = 'none';
+      mysteryPanel.classList.add('active');
+      document.getElementById('challengeHeading').textContent = `🎁 Box #${box.num} — ${box.character}`;
+      document.getElementById('challengeSvgWrap').innerHTML = box.svg;
+      document.getElementById('challengeCharTag').textContent = box.character;
+      document.getElementById('challengeCompleteBar').classList.remove('visible');
+
+      renderChallengeSentence();
+      renderChallengeWordBank();
+    }
+
+    function renderChallengeSentence() {
+      const box = MYSTERY_BOXES[activeBoxIndex];
+      let html = '';
+      for (let i = 0; i < box.parts.length; i++) {
+        html += box.parts[i];
+        if (i < box.answers.length) {
+          const val = filledBlanks[i];
+          const isCurrent = i === activeSlotIdx && val === null;
+          html += `<button class="blank-slot ${val ? 'filled' : ''} ${isCurrent ? 'active-slot' : ''}" data-slot="${i}">
+            ${val ? val : `___ (${i + 1}) ___`}
+          </button>`;
+        }
+      }
+      const container = document.getElementById('challengeSentenceBox');
+      container.innerHTML = html;
+
+      container.querySelectorAll('.blank-slot').forEach(slotBtn => {
+        slotBtn.addEventListener('click', () => {
+          const sIdx = Number(slotBtn.dataset.slot);
+          if (filledBlanks[sIdx] === null) {
+            activeSlotIdx = sIdx;
+            renderChallengeSentence();
+          }
+        });
+      });
+    }
+
+    function renderChallengeWordBank() {
+      const box = MYSTERY_BOXES[activeBoxIndex];
+      // Deterministic pleasant shuffle per box
+      const shuffled = [...box.choices].sort((a, b) => (a.length * 7 + a.charCodeAt(0)) - (b.length * 7 + b.charCodeAt(0)));
+      const bank = document.getElementById('challengeWordBank');
+      bank.innerHTML = shuffled.map(word => {
+        const isUsed = filledBlanks.includes(word);
+        return `<button class="word-chip ${isUsed ? 'used' : ''}" data-word="${word}" ${isUsed ? 'disabled' : ''}>${word}</button>`;
+      }).join('');
+
+      bank.querySelectorAll('.word-chip').forEach(chip => {
+        chip.addEventListener('click', () => handleWordChipClick(chip, chip.dataset.word));
+      });
+    }
+
+    function handleWordChipClick(chipEl, word) {
+      const box = MYSTERY_BOXES[activeBoxIndex];
+      // Find active empty slot
+      if (filledBlanks[activeSlotIdx] !== null) {
+        const nextEmpty = filledBlanks.indexOf(null);
+        if (nextEmpty === -1) return;
+        activeSlotIdx = nextEmpty;
+      }
+
+      if (word === box.answers[activeSlotIdx]) {
+        filledBlanks[activeSlotIdx] = word;
+        AudioEngine.ding();
+
+        // Advance to next unfilled blank
+        const nextEmpty = filledBlanks.indexOf(null);
+        activeSlotIdx = nextEmpty === -1 ? -1 : nextEmpty;
+
+        renderChallengeSentence();
+        renderChallengeWordBank();
+
+        // Check completion
+        if (nextEmpty === -1) {
+          completedBoxes.add(activeBoxIndex);
+          mysteryProgressBadge.textContent = `🏆 Completed: ${completedBoxes.size} / ${MYSTERY_BOXES.length}`;
+          AudioEngine.fanfare();
+          Confetti.launch(55);
+
+          const fullSentence = buildFullBoxSentence(box);
+          document.getElementById('btnHearCompleteStory').dataset.speak = fullSentence;
+          document.getElementById('challengeCompleteBar').classList.add('visible');
+        }
+      } else {
+        AudioEngine.buzz();
+        chipEl.classList.remove('wrong-shake');
+        void chipEl.offsetWidth; // trigger reflow
+        chipEl.classList.add('wrong-shake');
+        showToast('Almost! Try another word for the golden blank 💡');
+      }
+    }
+
+    function buildFullBoxSentence(box) {
+      let s = '';
+      for (let i = 0; i < box.parts.length; i++) {
+        s += box.parts[i];
+        if (i < box.answers.length) s += box.answers[i];
+      }
+      return s;
+    }
+
+    document.getElementById('backToBoxesBtn').addEventListener('click', () => {
+      SpeechEngine.stop();
+      mysteryPanel.classList.remove('active');
+      mysteryGrid.style.display = 'grid';
+      renderMysteryGrid();
+    });
+
+    document.getElementById('retryBoxBtn').addEventListener('click', () => {
+      if (activeBoxIndex !== null) openMysteryBox(activeBoxIndex);
+    });
+
+    document.getElementById('hintBoxBtn').addEventListener('click', () => {
+      const box = MYSTERY_BOXES[activeBoxIndex];
+      const idx = filledBlanks.indexOf(null);
+      if (idx === -1) return;
+      const ans = box.answers[idx];
+      showToast(`💡 Hint for blank (${idx + 1}): Starts with "${ans.slice(0, 2).toUpperCase()}..."`);
+      AudioEngine.pop();
+    });
+
+    document.getElementById('btnBoxApplause').addEventListener('click', () => {
+      AudioEngine.applause();
+      Confetti.launch(80);
+    });
+
+    document.getElementById('btnNextBox').addEventListener('click', () => {
+      const next = (activeBoxIndex + 1) % MYSTERY_BOXES.length;
+      openMysteryBox(next);
+    });
+
+    document.getElementById('resetMysteryBtn').addEventListener('click', () => {
+      completedBoxes.clear();
+      mysteryPanel.classList.remove('active');
+      mysteryGrid.style.display = 'grid';
+      renderMysteryGrid();
+      AudioEngine.pop();
+      showToast('Semua Mystery Box telah di-reset!');
+    });
+
+    /* ========================================================================
+       12. STAGE 4: SPIN THE WHEEL CANVAS + PHYSICS + GUIDED Q&A
+       ======================================================================== */
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+    const WHEEL_COLORS = ['#D32F2F', '#F59E0B', '#2563EB', '#16A34A', '#9333EA', '#EA580C', '#0D9488', '#E11D48', '#CA8A04', '#4F46E5'];
+
+    function resizeAndDrawWheel() {
+      const wrap = wheelCanvas.parentElement;
+      if (!wrap) return;
+      const size = Math.max(260, Math.min(wrap.clientWidth || 380, 390));
+      const dpr = window.devicePixelRatio || 1;
+      wheelCanvas.width = size * dpr;
+      wheelCanvas.height = size * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel(size);
+    }
+
+    window.addEventListener('resize', () => {
+      if (currentStage === 4) resizeAndDrawWheel();
+    });
+
+    function drawWheel(displaySize) {
+      const size = displaySize || (wheelCanvas.width / (window.devicePixelRatio || 1));
+      const cx = size / 2;
+      const cy = size / 2;
+      const r = size / 2 - 10;
+
+      wheelCtx.clearRect(0, 0, size, size);
+
+      const list = wheelStudents.length > 0 ? wheelStudents : ['All Done!'];
+      const count = list.length;
+      const arc = (Math.PI * 2) / count;
+
+      // Outer festive golden rim
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, r + 6, 0, Math.PI * 2);
+      wheelCtx.fillStyle = '#F59E0B';
+      wheelCtx.fill();
+
+      for (let i = 0; i < count; i++) {
+        const start = wheelAngle + i * arc;
+        const end = start + arc;
+
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, r, start, end);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        wheelCtx.fill();
+        wheelCtx.strokeStyle = '#FFFFFF';
+        wheelCtx.lineWidth = 2.5;
+        wheelCtx.stroke();
+
+        // Draw crisp name text
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(start + arc / 2);
+        wheelCtx.textAlign = 'right';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.fillStyle = '#FFFFFF';
+        const fontSize = count > 12 ? 12 : (count > 8 ? 15 : 18);
+        wheelCtx.font = `800 ${fontSize}px system-ui, sans-serif`;
+        wheelCtx.shadowColor = 'rgba(0,0,0,0.35)';
+        wheelCtx.shadowBlur = 4;
+        const label = list[i].length > 13 ? list[i].slice(0, 12) + '…' : list[i];
+        wheelCtx.fillText(label, r - 18, 0);
+        wheelCtx.restore();
+      }
+
+      // Center cap
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, 26, 0, Math.PI * 2);
+      wheelCtx.fillStyle = '#FFFFFF';
+      wheelCtx.fill();
+      wheelCtx.lineWidth = 4;
+      wheelCtx.strokeStyle = '#B71C1C';
+      wheelCtx.stroke();
+
+      wheelCtx.fillStyle = '#B71C1C';
+      wheelCtx.font = '900 13px system-ui, sans-serif';
+      wheelCtx.textAlign = 'center';
+      wheelCtx.textBaseline = 'middle';
+      wheelCtx.fillText('GO!', cx, cy);
+    }
+
+    function getPointerSegmentIndex() {
+      const count = wheelStudents.length;
+      if (count === 0) return 0;
+      const arc = (Math.PI * 2) / count;
+      // Top pointer is at -PI/2 (or 3*PI/2)
+      const normalized = (((-Math.PI / 2) - wheelAngle) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+      return Math.floor(normalized / arc) % count;
+    }
+
+    function spinWheel() {
+      if (isSpinning) return;
+      if (wheelStudents.length === 0) {
+        wheelStudents = [...allStudents];
+        updateWheelCount();
+        resizeAndDrawWheel();
+      }
+
+      isSpinning = true;
+      document.getElementById('spinBtn').disabled = true;
+      document.getElementById('selectedStudentName').textContent = 'Spinning... 🥁';
+      wheelVelocity = 0.32 + Math.random() * 0.22;
+      lastSegmentIndex = getPointerSegmentIndex();
+
+      function step() {
+        wheelAngle += wheelVelocity;
+        wheelVelocity *= 0.985; // smooth realistic deceleration
+
+        const currentSeg = getPointerSegmentIndex();
+        if (currentSeg !== lastSegmentIndex) {
+          AudioEngine.tick();
+          lastSegmentIndex = currentSeg;
+        }
+
+        drawWheel();
+
+        if (wheelVelocity > 0.0022) {
+          requestAnimationFrame(step);
+        } else {
+          isSpinning = false;
+          document.getElementById('spinBtn').disabled = false;
+          const winnerIdx = getPointerSegmentIndex();
+          const winnerName = wheelStudents[winnerIdx];
+          document.getElementById('selectedStudentName').textContent = winnerName;
+          AudioEngine.fanfare();
+          Confetti.launch(45);
+
+          // Automatically advance to a fresh question if desired, or keep current visible
+          if (document.getElementById('removePickedCheck').checked && wheelStudents.length > 1) {
+            setTimeout(() => {
+              wheelStudents.splice(winnerIdx, 1);
+              updateWheelCount();
+              drawWheel();
+            }, 900);
+          }
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function updateWheelCount() {
+      document.getElementById('wheelCountBadge').textContent = `${wheelStudents.length} Siswa`;
+    }
+
+    document.getElementById('spinBtn').addEventListener('click', spinWheel);
+
+    // Edit Student Names Modal
+    const editNamesModal = document.getElementById('editNamesModal');
+    const namesTextarea = document.getElementById('namesTextarea');
+
+    document.getElementById('openEditNamesBtn').addEventListener('click', () => {
+      namesTextarea.value = allStudents.join('\n');
+      editNamesModal.classList.add('open');
+    });
+
+    document.getElementById('closeEditNamesBtn').addEventListener('click', () => editNamesModal.classList.remove('open'));
+    editNamesModal.addEventListener('click', (e) => {
+      if (e.target === editNamesModal) editNamesModal.classList.remove('open');
+    });
+
+    document.getElementById('restoreDefaultNamesBtn').addEventListener('click', () => {
+      namesTextarea.value = DEFAULT_STUDENTS.join('\n');
+      AudioEngine.pop();
+    });
+
+    document.getElementById('saveNamesBtn').addEventListener('click', () => {
+      const parsed = namesTextarea.value
+        .split(/[\n,]+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      if (parsed.length < 2) {
+        showToast('Masukkan minimal 2 nama siswa ya!');
+        return;
+      }
+      allStudents = parsed;
+      wheelStudents = [...allStudents];
+      updateWheelCount();
+      resizeAndDrawWheel();
+      editNamesModal.classList.remove('open');
+      AudioEngine.ding();
+      showToast(`✅ ${allStudents.length} nama siswa tersimpan di roda!`);
+    });
+
+    document.getElementById('resetWheelNamesBtn').addEventListener('click', () => {
+      wheelStudents = [...allStudents];
+      updateWheelCount();
+      resizeAndDrawWheel();
+      document.getElementById('selectedStudentName').textContent = 'Ready to Spin! 🎡';
+      AudioEngine.pop();
+      showToast('Daftar nama di roda telah dikembalikan!');
+    });
+
+    // Guided Q&A Renderer
+    function renderQaCard() {
+      const item = QA_PROMPTS[currentQaIndex];
+      document.getElementById('qaCounter').textContent = `(${currentQaIndex + 1} / ${QA_PROMPTS.length})`;
+      document.getElementById('qaQuestionText').textContent = `"${item.q}"`;
+      document.getElementById('btnPlayQaQuestion').dataset.speak = item.q;
+      document.getElementById('btnPlayQaHint').dataset.speak = item.audioHint;
+      document.getElementById('qaHelperList').innerHTML = item.helpers
+        .map(h => `<div class="helper-frame">"${h}"</div>`)
+        .join('');
+    }
+
+    document.getElementById('nextQuestionBtn').addEventListener('click', () => {
+      currentQaIndex = (currentQaIndex + 1) % QA_PROMPTS.length;
+      AudioEngine.pop();
+      renderQaCard();
+    });
+
+    document.getElementById('btnGreatJobStudent').addEventListener('click', () => {
+      AudioEngine.applause();
+      Confetti.launch(110);
+      const speaker = document.getElementById('selectedStudentName').textContent;
+      showToast(`🎉 Great job, ${speaker}! You spoke English bravely!`);
+    });
+
+    /* ========================================================================
+       13. STAGE 5: CLOSING & REFLECTION
+       ======================================================================== */
+    document.querySelectorAll('.recap-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const checked = card.classList.toggle('checked');
+        if (checked) AudioEngine.ding();
+      });
+    });
+
+    function updateMoodUI() {
+      let total = 0;
+      moodVotes.forEach((v, idx) => {
+        document.getElementById(`moodCount${idx}`).textContent = v;
+        total += v;
+      });
+      document.getElementById('totalMoodVotes').textContent = `✋ Total Votes: ${total}`;
+    }
+
+    document.querySelectorAll('.mood-card').forEach(card => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.mood-minus')) return;
+        const idx = Number(card.dataset.mood);
+        moodVotes[idx]++;
+        AudioEngine.pop();
+        updateMoodUI();
+      });
+    });
+
+    document.querySelectorAll('.mood-minus').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = Number(btn.dataset.minus);
+        if (moodVotes[idx] > 0) {
+          moodVotes[idx]--;
+          updateMoodUI();
+        }
+      });
+    });
+
+    document.getElementById('resetReflectionBtn').addEventListener('click', () => {
+      document.querySelectorAll('.recap-card').forEach(c => c.classList.remove('checked'));
+      moodVotes[0] = 0; moodVotes[1] = 0; moodVotes[2] = 0;
+      updateMoodUI();
+      AudioEngine.pop();
+      showToast('Refleksi telah di-reset!');
+    });
+
+    document.getElementById('btnGrandFinale').addEventListener('click', () => {
+      AudioEngine.applause();
+      AudioEngine.fanfare();
+      Confetti.launch(170);
+      showToast('👏 Great Job, Class 8! Merdeka!');
+    });
+
+    function closeAllModals() {
+      spotlightModal.classList.remove('open');
+      editNamesModal.classList.remove('open');
+      timerPopover.classList.remove('open');
+      closeGuide();
+      SpeechEngine.stop();
+    }
+
+    /* ========================================================================
+       14. INITIALIZATION
+       ======================================================================== */
+    function initApp() {
+      renderVocabGrid();
+      renderMysteryGrid();
+      renderQaCard();
+      updateWheelCount();
+      updateMoodUI();
+      renderGuide(1);
+      goToStage(1);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+
+<script>
+(function() {
+  const STORAGE_KEY = 'merdeka_speak_v1_state';
+  function saveState() {
+    try {
+      const payload = {
+        allStudents: typeof allStudents !== 'undefined' ? allStudents : [],
+        completedBoxes: typeof completedBoxes !== 'undefined' ? Array.from(completedBoxes) : [],
+        moodVotes: typeof moodVotes !== 'undefined' ? moodVotes : [0, 0, 0]
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+    } catch (e) {}
+  }
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const p = JSON.parse(raw);
+      if (Array.isArray(p.allStudents) && p.allStudents.length >= 2 && typeof allStudents !== 'undefined') {
+        allStudents.splice(0, allStudents.length, ...p.allStudents);
+        if (typeof wheelStudents !== 'undefined') {
+          wheelStudents.splice(0, wheelStudents.length, ...p.allStudents);
+        }
+      }
+      if (Array.isArray(p.completedBoxes) && typeof completedBoxes !== 'undefined') {
+        completedBoxes.clear();
+        p.completedBoxes.forEach(idx => completedBoxes.add(idx));
+      }
+      if (Array.isArray(p.moodVotes) && p.moodVotes.length === 3 && typeof moodVotes !== 'undefined') {
+        moodVotes[0] = p.moodVotes[0] || 0;
+        moodVotes[1] = p.moodVotes[1] || 0;
+        moodVotes[2] = p.moodVotes[2] || 0;
+      }
+    } catch (e) {}
+  }
+  window.addEventListener('DOMContentLoaded', function() {
+    loadState();
+    if (typeof renderVocabGrid === 'function') renderVocabGrid();
+    if (typeof renderMysteryGrid === 'function') renderMysteryGrid();
+    if (typeof updateWheelCount === 'function') updateWheelCount();
+    if (typeof updateMoodUI === 'function') updateMoodUI();
+    if (typeof resizeAndDrawWheel === 'function' && typeof currentStage !== 'undefined' && currentStage === 4) {
+      resizeAndDrawWheel();
+    }
+    document.addEventListener('click', function() {
+      setTimeout(saveState, 40);
+    }, true);
+  });
+})();
+</script>
+
+</body>
+</html>
